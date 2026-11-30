@@ -4,113 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>INNAX Woningen · werkplek (demo)</title>
+<title>Emma · INNAX Woningen (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#099DDD;--navy:#0b2a4a;--ink:#1d2733;--mut:#6b7785;--line:#e3e8ee;--bg:#f4f7fa;--card:#fff}
+:root{--bg:#f7f7f5;--card:#fff;--line:#ebebe8;--ink:#0e1116;--mut:#6b7079;--soft:#f2f2ef;--blue:#099DDD;--blue-s:#e6f5fc;--navy:#0b2a4a;--ok:#1f9d55;--warn:#d97706}
 *{box-sizing:border-box}
-body{margin:0;font-family:Ubuntu,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
-header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 28px}
-header img{height:44px}
-header .app{font-weight:700;color:var(--navy);font-size:18px}
-header .app span{color:var(--mut);font-weight:400}
-header .demo{margin-left:auto;font-size:12px;color:var(--mut);background:#eef6fb;border:1px solid #cfe7f5;padding:5px 10px;border-radius:20px}
-.hero{padding:22px 28px 6px;display:flex;align-items:flex-end;gap:20px}
-.hero h1{margin:0;font-size:24px;color:var(--navy)}
-.hero p{margin:4px 0 0;color:var(--mut)}
-.hero button{margin-left:auto}
-button.emma{background:var(--blue);color:#fff;border:0;border-radius:22px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
-button.emma.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);padding:6px 14px;font-size:13px}
-main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:16px 28px 120px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.card h2{margin:0 0 2px;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:8px}
-.card h2 .tag{font-size:11px;font-weight:500;color:var(--blue);background:#eef6fb;padding:2px 8px;border-radius:10px}
-.card .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
-.card .foot{display:flex;justify-content:flex-end;margin-top:10px}
-.path{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:8px;color:#334}
-ul{list-style:none;margin:0;padding:0}
-.tree li.main{border-top:1px solid #f0f2f5}
-.tree summary{cursor:pointer;padding:6px 2px;font-weight:600}
-.tree li.sub{padding:3px 0 3px 22px;display:grid;grid-template-columns:1fr auto;font-size:14px}
-.tree li.sub ul{grid-column:1/3;padding-left:26px;display:none}
-.tree li.sub:hover ul{display:block}
-.tree li.sub.empty .fold{color:#9aa5b1}
-.tree .cnt{color:var(--mut);font-size:12px;font-weight:400;margin-left:6px}
-.tree .file{font-size:12px;color:#556;padding:1px 0}
-.tree .file.more{color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:6px 6px}
-td{border-bottom:1px solid #f0f2f5;padding:6px 6px;vertical-align:top}
-td small{color:var(--mut)}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
-.mail{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.mail .from{font-weight:600}
-.mail .meta{color:var(--mut);font-size:12px}
-.mail p{margin:8px 0 6px}
-.att{display:inline-flex;align-items:center;gap:6px;font-size:12px;background:#f1f8f1;border:1px solid #d6ead6;border-radius:6px;padding:4px 8px}
-.xls{overflow:auto;border:1px solid var(--line);border-radius:6px}
-.xls table{font-size:12px}
-.xls th{background:#f6f8fa}
-.right{display:flex;flex-direction:column;gap:18px}
-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 28px;font-size:12px;color:var(--mut)}
-@media (max-width:900px){main{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.hero button{margin-left:0}}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);background:#fbfbfa;display:flex;flex-direction:column;gap:22px}
+aside img.logo{height:58px;align-self:flex-start;margin-left:6px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:10px 10px 4px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;color:#3a3f47;font-weight:500}
+nav a:hover{background:var(--soft)}
+nav a i{width:7px;height:7px;border-radius:50%;background:#c9ccd1}
+nav a.on{background:var(--ink);color:#fff}nav a.on i{background:var(--blue)}
+.emma-card{margin-top:auto;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;display:flex;gap:10px;align-items:center}
+.emma-card img{width:40px;height:40px;border-radius:50%;background:var(--blue-s)}
+.emma-card b{display:block;font-size:13px}.emma-card span{font-size:12px;color:var(--mut)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px}
+main{padding:26px 34px 120px;max-width:1280px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top .crumb{color:var(--mut)}.top .crumb b{color:var(--ink);font-weight:600}
+.top .demo{margin-left:auto;font-size:12px;color:var(--mut);border:1px dashed #cfd2d6;border-radius:999px;padding:5px 12px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;border-radius:28px;overflow:hidden;padding:38px 40px;background:radial-gradient(1200px 400px at 85% -10%,#bfe6f8 0,transparent 60%),radial-gradient(700px 360px at 10% 120%,#f6e7d6 0,transparent 60%),linear-gradient(135deg,#eaf6fc,#f8f4ee);border:1px solid var(--line);display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:end}
+.hero h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;color:var(--navy)}
+.hero p{margin:0 0 22px;color:#3e4650;font-size:15px;max-width:560px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.stat{background:rgba(255,255,255,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}.stat span{font-size:12px;color:var(--mut)}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:18px;box-shadow:0 20px 50px -25px rgba(11,42,74,.35)}
+.glass .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}.glass .who img{width:34px;height:34px;border-radius:50%;background:var(--blue-s)}
+.glass .who b{font-size:13px}.glass .who small{display:block;color:var(--mut);font-size:11px}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;margin-bottom:8px}
+.bubble.me{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:14px 14px 4px 14px;margin-left:30px}
+.bubble ul{margin:6px 0 0;padding-left:16px}
+section{margin-top:34px}
+.sh{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.sh h2{font-size:20px;margin:0;letter-spacing:-.01em}.sh p{margin:2px 0 0;color:var(--mut)}
+.pills{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;color:#3a3f47}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.sc:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(0,0,0,.25)}
+.sc-top{display:flex;align-items:center}.sc .nr{margin-left:auto;color:#b4b8be;font-weight:600;font-size:12px}
+.sc h3{margin:0;font-size:15px;letter-spacing:-.01em}
+.chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:#4a5058}
+.chip.inspecteur{background:#e9f6ee;color:#17784a}.chip.planning{background:#fff3e2;color:#a35c00}.chip.projectleider{background:var(--blue-s);color:#06739f}.chip.management{background:#efeafd;color:#5b3fc4}
+.chip.bewoner{background:#fff3e2;color:#a35c00}.chip.opdrachtgever{background:var(--blue-s);color:#06739f}
+.q{display:block;width:100%;text-align:left;font:inherit;font-weight:500;background:var(--soft);border:1px solid transparent;border-radius:14px;padding:11px 12px;cursor:pointer;color:var(--ink);position:relative}
+.q:hover{border-color:#d6d8dc;background:#ededea}
+.q .cp{float:right;font-size:11px;font-weight:600;color:var(--blue);margin-left:8px}
+.follow{display:flex;gap:8px;align-items:center}.follow span{font-size:11px;color:var(--mut);white-space:nowrap}
+.follow .q{padding:7px 10px;font-size:13px;background:#fff;border:1px dashed #d6d8dc}
+.see{margin:0;color:var(--mut);font-size:13px}
+.bento{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.box h3{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}.box .sub{margin:0 0 12px;color:var(--mut);font-size:12px}
+.box.tall{grid-row:span 2}.box.wide{grid-column:span 2}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--soft);border-radius:10px;padding:7px 9px;margin-bottom:8px;color:#3a3f47;word-break:break-all}
+details{border-top:1px solid var(--line)}details summary{list-style:none;display:flex;padding:9px 2px;cursor:pointer;font-weight:600}
+details summary::-webkit-details-marker{display:none}
+details summary b,details li b{margin-left:auto;color:var(--mut);font-weight:500;font-size:12px}
+details ul{list-style:none;margin:0 0 8px;padding:0 0 0 12px}
+details li{display:flex;padding:3px 0;font-size:13px;color:#3a3f47}details li.empty span{color:#b0b4ba}
+.pr{display:grid;grid-template-columns:1.5fr 1fr 54px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.pr:first-of-type{border-top:0}.pr small{display:block;color:var(--mut);font-size:12px}
+.bar{height:7px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.num{text-align:right;font-weight:600}.num small{color:var(--mut);font-weight:400}
+.day{margin-bottom:12px}.dh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.dh small{color:var(--mut)}
+.day ul{list-style:none;margin:0;padding:0}.day li{display:flex;gap:10px;padding:5px 8px;border-radius:9px;font-size:13px}
+.day li time{color:var(--mut);font-variant-numeric:tabular-nums;width:40px}.day li.free{background:#e9f6ee;color:#17784a;font-weight:600}
+.mails{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mail{border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.mh{display:flex;align-items:center;gap:8px;font-size:13px}.mh time{margin-left:auto;color:var(--mut);font-size:12px}
+.mid{font-size:11px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:1px 6px}
+.ms{font-weight:600;margin:6px 0 2px}.mail p{margin:0;color:#4a5058;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;color:var(--mut);font-weight:500;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:6px 4px;border-bottom:1px solid var(--soft);white-space:nowrap}td em{color:#c2410c;font-style:normal;font-weight:600}.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.next div{border:1px dashed #d3d6da;border-radius:18px;padding:16px;background:#fbfbfa}.next b{display:block;margin-bottom:4px}.next span{color:var(--mut);font-size:13px}
+footer{margin-top:34px;color:var(--mut);font-size:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:500;opacity:0;transition:.25s;pointer-events:none;z-index:10}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:1100px){.grid,.next{grid-template-columns:1fr 1fr}.bento{grid-template-columns:1fr 1fr}.box.wide{grid-column:span 2}.hero{grid-template-columns:1fr}}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px 16px 110px}.grid,.next,.bento,.mails{grid-template-columns:1fr}.box.wide,.box.tall{grid-column:auto;grid-row:auto}.stats{grid-template-columns:1fr 1fr}.hero{padding:26px 22px}.hero h1{font-size:27px}}
 </style>
 </head>
 <body>
-<header>
-  <img src="innax-logo.png" alt="INNAX">
-  <div class="app">Woningen <span>· werkplek</span></div>
-  <div class="demo">Demo-omgeving · nagebootste projecten en dossiers</div>
-</header>
-<section class="hero">
-  <div>
-    <h1>Goedemorgen, team Woningen</h1>
-    <p>Emma kijkt mee in de T-schijf, de projectadministratie en de mailbox. Vraag het haar in de chat rechtsonder.</p>
+<div class="app">
+<aside>
+  <img class="logo" src="innax-logo.png" alt="INNAX">
+  <nav>
+    <small>Team Woningen</small>
+    <a class="on" href="#top"><i></i>Overzicht</a>
+    <a href="#scenarios"><i></i>Probeer Emma</a>
+    <small>Systemen (demo)</small>
+    <a href="#tschijf"><i></i>T-schijf</a>
+    <a href="#projecten"><i></i>Projecten</a>
+    <a href="#bessy"><i></i>Bessy</a>
+    <a href="#mailbox"><i></i>Mailbox</a>
+    <a href="#adreslijst"><i></i>Adreslijst</a>
+    <small>Verder</small>
+    <a href="#volgende"><i></i>Volgende stappen</a>
+  </nav>
+  <div class="emma-card"><img src="https://chat.endpoints.neople-chat.cloud.goog/images/nora-thumb.webp" alt=""><div><b>Emma</b><span><span class="dot"></span>Digitale collega</span></div></div>
+</aside>
+<main id="top">
+  <div class="top"><span class="crumb">INNAX Woningen / <b>Emma</b></span><span class="demo">Demo-omgeving · verzonnen adressen, namen en projecten</span></div>
+
+  <div class="hero">
+    <div>
+      <h1>Emma doet het papierwerk,<br>de inspecteur gaat naar buiten.</h1>
+      <p>Emma is de digitale collega van team Woningen. Ze kijkt mee in de T-schijf, Bessy, de projectadministratie en de mailbox, en werkt volgens jullie eigen checklist en handleiding.</p>
+      <div class="ctas"><button class="btn" data-open>Open de chat met Emma</button><a class="btn ghost" href="#scenarios" style="text-decoration:none">Bekijk de 14 scenario's</a></div>
+      <div class="stats">
+        <div class="stat"><b>154</b><span>woningen opgenomen</span></div>
+        <div class="stat"><b>114</b><span>geregistreerd bij RVO</span></div>
+        <div class="stat"><b>40</b><span>opgenomen, nog open</span></div>
+        <div class="stat"><b>5</b><span>nieuwe berichten</span></div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="who"><img src="https://chat.endpoints.neople-chat.cloud.goog/images/nora-thumb.webp" alt=""><div><b>Emma</b><small>team Woningen · zojuist</small></div></div>
+      <div class="bubble me">Kun je het dossier van C-2417 checken?</div>
+      <div class="bubble">23 van de 38 onderdelen zijn op orde, 7 staan open.
+        <ul><li><b>Inspecteur:</b> foto typeplaatje ketel Type B onleesbaar</li><li><b>Opdrachtgever:</b> bijlage 4 en PV-gegevens, opgevraagd 20 okt</li></ul>
+      </div>
+      <div class="bubble">Zal ik een mail aan Ilse van Rijnvallei klaarzetten?</div>
+    </div>
   </div>
-  <button class="emma" data-chat>Vraag het Emma</button>
-</section>
-<main>
-  <section class="card">
-    <h2>T-schijf <span class="tag">complexdossier</span></h2>
-    <p class="sub">C-2417 Rivierenbuurt, Rijnstraat 2-48 Ede · Woonstichting Rijnvallei · 24 woningen, opgenomen 14 en 15 oktober</p>
-    <div class="path">T:\Woningen\Projecten\2026\Rijnvallei\C-2417 Rijnstraat Ede</div>
-    <ul class="tree"><li class="main"><details><summary>📁 1) Projectdossier <span class="cnt">4</span></summary><ul><li class="sub "><span class="fold">📁 Projectdossier</span><span class="cnt">1</span><ul><li class="file">Projectdossier C-2417.xlsx</li></ul></li><li class="sub "><span class="fold">📁 Algemeen toelichtingsbestand</span><span class="cnt">1</span><ul><li class="file">Toelichting C-2417.docx</li></ul></li><li class="sub "><span class="fold">📁 Referetiedossier</span><span class="cnt">2</span><ul><li class="file">Referentiedossier Type A.pdf</li><li class="file">Referentiedossier Type B.pdf</li></ul></li></ul></details></li><li class="main"><details><summary>📁 2) Aangeleverde info <span class="cnt">0</span></summary><ul><li class="sub empty"><span class="fold">📁 Bijlage 4</span><span class="cnt">0</span><ul></ul></li></ul></details></li><li class="main"><details><summary>📁 3) Tekeningen <span class="cnt">3</span></summary><ul><li class="sub "><span class="fold">📁 Tekeningen</span><span class="cnt">3</span><ul><li class="file">Plattegrond Type A.pdf</li><li class="file">Plattegrond Type B.pdf</li><li class="file">Doorsnede A-A.pdf</li></ul></li></ul></details></li><li class="main"><details><summary>📁 4) Inspectie <span class="cnt">28</span></summary><ul><li class="sub "><span class="fold">📁 Berging</span><span class="cnt">2</span><ul><li class="file">Berging_01.jpg</li><li class="file">Berging_02.jpg</li></ul></li><li class="sub "><span class="fold">📁 Binnen</span><span class="cnt">14</span><ul><li class="file">Binnen_01.jpg</li><li class="file">Binnen_02.jpg</li><li class="file">Binnen_03.jpg</li><li class="file">Binnen_04.jpg</li><li class="file">Binnen_05.jpg</li><li class="file">Binnen_06.jpg</li><li class="file more">+ 8 bestanden</li></ul></li><li class="sub "><span class="fold">📁 Buiten</span><span class="cnt">8</span><ul><li class="file">Buiten_01.jpg</li><li class="file">Buiten_02.jpg</li><li class="file">Buiten_03.jpg</li><li class="file">Buiten_04.jpg</li><li class="file">Buiten_05.jpg</li><li class="file">Buiten_06.jpg</li><li class="file more">+ 2 bestanden</li></ul></li><li class="sub empty"><span class="fold">📁 Garage</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Opnameformulier (Type)</span><span class="cnt">2</span><ul><li class="file">Opnameformulier Type A.pdf</li><li class="file">Opnameformulier Type B.pdf</li></ul></li><li class="sub "><span class="fold">📁 Portiek</span><span class="cnt">2</span><ul><li class="file">Portiek_01.jpg</li><li class="file">Portiek_02.jpg</li></ul></li></ul></details></li><li class="main"><details><summary>📁 5) Algemeen <span class="cnt">10</span></summary><ul><li class="sub "><span class="fold">📁 Belemmeringen</span><span class="cnt">2</span><ul><li class="file">Overzicht omgeving noord.jpg</li><li class="file">Overzicht omgeving zuid.jpg</li></ul></li><li class="sub "><span class="fold">📁 Bouwjaar</span><span class="cnt">1</span><ul><li class="file">BAG-uittreksel Rijnstraat 2-48.pdf</li></ul></li><li class="sub "><span class="fold">📁 GBO</span><span class="cnt">1</span><ul><li class="file">GO-berekening Type A.xlsx</li></ul></li><li class="sub "><span class="fold">📁 Gebouwhoogte</span><span class="cnt">1</span><ul><li class="file">Doorsnede met hoogtematen.pdf</li></ul></li><li class="sub "><span class="fold">📁 Gebouwmassa</span><span class="cnt">1</span><ul><li class="file">Toelichting gebouwmassa.txt</li></ul></li><li class="sub empty"><span class="fold">📁 HWA - VWA</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Orientatie</span><span class="cnt">1</span><ul><li class="file">StreetSmart situatie.png</li></ul></li><li class="sub "><span class="fold">📁 qv10</span><span class="cnt">1</span><ul><li class="file">Toelichting qv10.txt</li></ul></li><li class="sub empty"><span class="fold">📁 Renovatiejaar</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Schematisering</span><span class="cnt">1</span><ul><li class="file">Schematisering zones Type A en B.pdf</li></ul></li><li class="sub "><span class="fold">📁 Thermische bruggen</span><span class="cnt">1</span><ul><li class="file">Thermische bruggen forfaitair.txt</li></ul></li></ul></details></li><li class="main"><details><summary>📁 6) Bouwkundig <span class="cnt">7</span></summary><ul><li class="sub "><span class="fold">📁 Beglazing</span><span class="cnt">1</span><ul><li class="file">IMG_2291.jpg</li></ul></li><li class="sub "><span class="fold">📁 Dak</span><span class="cnt">1</span><ul><li class="file">Dak_isolatie_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Deur</span><span class="cnt">1</span><ul><li class="file">Voordeur_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Gevel</span><span class="cnt">2</span><ul><li class="file">Spouwisolatie kwaliteitsverklaring.pdf</li><li class="file">Gevel_boorgat_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Paneel</span><span class="cnt">1</span><ul><li class="file">Borstwering_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Vloer</span><span class="cnt">1</span><ul><li class="file">Kruipruimte_01.jpg</li></ul></li></ul></details></li><li class="main"><details><summary>📁 7) Installaties <span class="cnt">5</span></summary><ul><li class="sub empty"><span class="fold">📁 Koeling</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Tapwater</span><span class="cnt">2</span><ul><li class="file">Combiketel tapwater Type A.jpg</li><li class="file">Combiketel tapwater Type B.jpg</li></ul></li><li class="sub "><span class="fold">📁 Ventilatie</span><span class="cnt">1</span><ul><li class="file">MV-box_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Verwarming</span><span class="cnt">2</span><ul><li class="file">Ketel Type A typeplaatje.jpg</li><li class="file">Ketel Type B typeplaatje.jpg</li></ul></li><li class="sub empty"><span class="fold">📁 Zonne energie</span><span class="cnt">0</span><ul></ul></li></ul></details></li><li class="main"><details><summary>📁 8) EPA &amp; RVO <span class="cnt">4</span></summary><ul><li class="sub "><span class="fold">📁 Epa bestand</span><span class="cnt">1</span><ul><li class="file">EPA-bestanden</li></ul></li><li class="sub "><span class="fold">📁 Excel rapportage</span><span class="cnt">1</span><ul><li class="file">Rapportage C-2417 concept.xlsx</li></ul></li><li class="sub "><span class="fold">📁 Labels en Mails</span><span class="cnt">1</span><ul><li class="file">Labels</li></ul></li><li class="sub "><span class="fold">📁 Monitoringsbestand</span><span class="cnt">1</span><ul><li class="file">Monitoring XML</li></ul></li></ul></details></li><li class="main"><details><summary>📁 9) Advieswerk <span class="cnt">0</span></summary><ul><li class="sub empty"><span class="fold">📁 Advieswerk</span><span class="cnt">0</span><ul></ul></li></ul></details></li></ul>
-    <div class="foot"><button class="emma ghost" data-chat>Emma, check dit dossier</button></div>
+
+  <section id="scenarios">
+    <div class="sh"><div><h2>Probeer Emma</h2><p>Klik op een vraag: hij wordt gekopieerd en de chat gaat open. Plak hem met ⌘V en verstuur.</p></div>
+      <div class="pills"><button class="pill on" data-f="all">Alle</button><button class="pill" data-f="inspecteur">Inspecteur</button><button class="pill" data-f="planning">Planning</button><button class="pill" data-f="projectleider">Projectleider</button><button class="pill" data-f="management">Management</button></div>
+    </div>
+    <div class="grid"><article class="sc" data-p="inspecteur"><div class="sc-top"><span class="chip inspecteur">Inspecteur</span><span class="nr">01</span></div>
+<h3>Dossiercheck tegen de checklist</h3><button class="q main" data-q="Kun je het dossier van C-2417 checken?">“Kun je het dossier van C-2417 checken?”<span class="cp">Kopieer</span></button><div class="follow"><span>Daarna</span><button class="q" data-q="Ja, zet die mail aan Ilse maar klaar">“Ja, zet die mail aan Ilse maar klaar”</button></div><p class="see">Emma loopt de 38 punten van de checklist mappenstructuur langs: 23 op orde, 4 n.v.t., 7 open, 4 in uitvoering, verdeeld over inspecteur, projectleider en opdrachtgever.</p></article><article class="sc" data-p="inspecteur"><div class="sc-top"><span class="chip inspecteur">Inspecteur</span><span class="nr">02</span></div>
+<h3>Opnameformulier naar Vabi</h3><button class="q main" data-q="Zet het opnameformulier van Type B om naar Vabi-invoer">“Zet het opnameformulier van Type B om naar Vabi-invoer”<span class="cp">Kopieer</span></button><p class="see">Het handgeschreven formulier wordt conceptinvoer per Vabi-blok. Emma ziet dat merk en type van de ketel leeg zijn en dat de foto van het typeplaatje onleesbaar is.</p></article><article class="sc" data-p="inspecteur"><div class="sc-top"><span class="chip inspecteur">Inspecteur</span><span class="nr">03</span></div>
+<h3>Dagstart voor de inspecteur</h3><button class="q main" data-q="Wat staat er vrijdag voor Ruud?">“Wat staat er vrijdag voor Ruud?”<span class="cp">Kopieer</span></button><p class="see">Ruuds afspraken in Rhenen uit Bessy, zijn open punten in Ede, en een voorstel om het vrije blok van 13:00 te gebruiken voor de foto&#x27;s in de Rijnstraat (20 minuten rijden).</p></article><article class="sc" data-p="inspecteur"><div class="sc-top"><span class="chip inspecteur">Inspecteur</span><span class="nr">04</span></div>
+<h3>Wat zagen we vorige keer?</h3><button class="q main" data-q="Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?">“Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?”<span class="cp">Kopieer</span></button><p class="see">Label B nu, label D in 2021 met een VR-ketel en zonder vloerisolatie, plus waar het oude dossier staat. Mark: &#x27;wat heb ik vijf jaar geleden gezien van die woning?&#x27;</p></article><article class="sc" data-p="planning"><div class="sc-top"><span class="chip planning">Planning en binnendienst</span><span class="nr">05</span></div>
+<h3>Mailbox doorlopen</h3><button class="q main" data-q="Wat staat er in de mailbox?">“Wat staat er in de mailbox?”<span class="cp">Kopieer</span></button><p class="see">Vijf berichten van bewoners en opdrachtgevers, elk met een voorgestelde actie.</p></article><article class="sc" data-p="planning"><div class="sc-top"><span class="chip planning">Planning en binnendienst</span><span class="nr">06</span></div>
+<h3>Bewoner wil later op de dag</h3><button class="q main" data-q="Pak de mail van Anouk de Groot op">“Pak de mail van Anouk de Groot op”<span class="cp">Kopieer</span></button><div class="follow"><span>Daarna</span><button class="q" data-q="Ja, verzet hem maar naar vrijdag 16:00">“Ja, verzet hem maar naar vrijdag 16:00”</button></div><p class="see">Emma vindt de afspraak in Bessy en stelt vrijdag 16:00 voor, in dezelfde straat (de bewoner is pas na vieren thuis). Na je ja verzet ze de afspraak en Bessy bevestigt dat aan de bewoner.</p></article><article class="sc" data-p="planning"><div class="sc-top"><span class="chip planning">Planning en binnendienst</span><span class="nr">07</span></div>
+<h3>Bewoner zegt af</h3><button class="q main" data-q="Bram Visser zegt af voor vrijdag, kun je dat regelen?">“Bram Visser zegt af voor vrijdag, kun je dat regelen?”<span class="cp">Kopieer</span></button><p class="see">Annuleren, nieuwe momenten voorstellen, en het gat in de planning van Kees vullen met iemand van de wachtlijst in dezelfde straat.</p></article><article class="sc" data-p="planning"><div class="sc-top"><span class="chip planning">Planning en binnendienst</span><span class="nr">08</span></div>
+<h3>Vraag van een bewoner</h3><button class="q main" data-q="Samira El Amrani vraagt wat ze moet voorbereiden, kun je haar antwoorden?">“Samira El Amrani vraagt wat ze moet voorbereiden, kun je haar antwoorden?”<span class="cp">Kopieer</span></button><p class="see">Direct een kort antwoord: hoe lang de opname duurt en wat er bereikbaar moet zijn.</p></article><article class="sc" data-p="projectleider"><div class="sc-top"><span class="chip projectleider">Projectleider</span><span class="nr">09</span></div>
+<h3>Adreslijst voor Bessy</h3><button class="q main" data-q="Check de adreslijst van Gelderse Vallei">“Check de adreslijst van Gelderse Vallei”<span class="cp">Kopieer</span></button><div class="follow"><span>Daarna</span><button class="q" data-q="Zet de mail aan Linda maar klaar">“Zet de mail aan Linda maar klaar”</button></div><p class="see">31 regels, 30 uniek, 29 BAG-nummers hersteld, 28 klaar voor import, 3 huurders alleen per brief bereikbaar.</p></article><article class="sc" data-p="projectleider"><div class="sc-top"><span class="chip projectleider">Projectleider</span><span class="nr">10</span></div>
+<h3>Vraag van een opdrachtgever</h3><button class="q main" data-q="Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat. Kun je een antwoord klaarzetten?">“Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat. Kun je een antwoord klaarzetten?”<span class="cp">Kopieer</span></button><p class="see">18 van 24 labels klaar als bijlage, en in dezelfde mail wat Rijnvallei zelf nog moet aanleveren.</p></article><article class="sc" data-p="projectleider"><div class="sc-top"><span class="chip projectleider">Projectleider</span><span class="nr">11</span></div>
+<h3>Bewijslast opvolgen</h3><button class="q main" data-q="Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december als het er dan nog niet is">“Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december als het er dan nog niet is”<span class="cp">Kopieer</span></button><p class="see">Concept-mail met de reden voor de haast (termijn 8 december) en een opvolging die Emma zelf bewaakt.</p></article><article class="sc" data-p="management"><div class="sc-top"><span class="chip management">Management en kwaliteit</span><span class="nr">12</span></div>
+<h3>Voortgang en knelpunten</h3><button class="q main" data-q="Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?">“Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?”<span class="cp">Kopieer</span></button><p class="see">154 opgenomen, 114 geregistreerd, 40 open met de reden per project, en wat deze week aandacht vraagt.</p></article><article class="sc" data-p="management"><div class="sc-top"><span class="chip management">Management en kwaliteit</span><span class="nr">13</span></div>
+<h3>Wat kunnen we factureren?</h3><button class="q main" data-q="Wat kunnen we deze maand factureren?">“Wat kunnen we deze maand factureren?”<span class="cp">Kopieer</span></button><p class="see">Opgeleverd maar nog niet gefactureerd: Veenendaal, 16 labels volgens offerte.</p></article><article class="sc" data-p="management"><div class="sc-top"><span class="chip management">Management en kwaliteit</span><span class="nr">14</span></div>
+<h3>Interne audit</h3><button class="q main" data-q="Doe de interne audit van deze maand">“Doe de interne audit van deze maand”<span class="cp">Kopieer</span></button><p class="see">Een steekproef van geregistreerde woningen, per woning conform of niet conform. Ook een label dat al geregistreerd is terwijl de bewijslast ontbreekt.</p></article></div>
   </section>
-  <div class="right">
-    <section class="card">
-      <h2>Projecten <span class="tag">voortgang</span></h2>
-      <p class="sub">Per project: adressen, opgenomen, ingevoerd in Vabi, geregistreerd bij RVO</p>
-      <table>
-        <thead><tr><th>Project</th><th>Adressen</th><th>Opgenomen</th><th>Vabi</th><th>RVO</th><th>Projectleider</th></tr></thead>
-        <tbody><tr><td><b>P-2408</b><br><small>Woonstichting Heuvelrug, Rhenen</small></td><td>120</td><td>74</td><td>61</td><td>40</td><td><small>Jeroen Bakker</small></td></tr><tr><td><b>P-2417</b><br><small>Woonstichting Rijnvallei, Ede</small></td><td>24</td><td>24</td><td>18</td><td>18</td><td><small>Marloes de Wit</small></td></tr><tr><td><b>P-2431</b><br><small>Stichting Veense Woningen, Veenendaal</small></td><td>16</td><td>16</td><td>16</td><td>16</td><td><small>Marloes de Wit</small></td></tr><tr><td><b>P-2422</b><br><small>Wooncorporatie Gelderse Vallei, Wageningen</small></td><td>30</td><td>0</td><td>0</td><td>0</td><td><small>Marloes de Wit</small></td></tr><tr><td><b>P-2399</b><br><small>Woonstichting De Vallei, Barneveld</small></td><td>40</td><td>40</td><td>40</td><td>40</td><td><small>Jeroen Bakker</small></td></tr></tbody>
-      </table>
-      <div class="foot"><button class="emma ghost" data-chat>Emma, hoe staan we ervoor?</button></div>
-    </section>
-    <section class="card">
-      <h2>Mailbox projectbureau <span class="tag">nieuw</span></h2>
-      <div class="mail">
-        <div class="from">Linda Hoekstra · Wooncorporatie Gelderse Vallei</div>
-        <div class="meta">vr 27 november 2026, 16:42 · Adreslijst opdracht P-2422 Wageningen</div>
-        <p>Hoi, hierbij de adreslijst voor de energielabels in Wageningen. Laat maar weten als jullie nog iets nodig hebben.</p>
-        <span class="att">📎 Adreslijst Gelderse Vallei 27-11-2026.xlsx · 31 regels</span>
-      </div>
-      <div class="xls">
-        <table>
-          <thead><tr><th>VHE</th><th>Adres</th><th>Postcode</th><th>BAG-id</th><th>Telefoon</th><th>E-mail</th></tr></thead>
-          <tbody><tr><td>VHE-40211</td><td>Churchillweg 2</td><td>6706 AB</td><td class="mono">289010000702107</td><td>0662992312</td><td>els.vandijk@voorbeeldmail.nl</td></tr><tr><td>VHE-40212</td><td>Churchillweg 4</td><td>6706 AB</td><td class="mono">289010000702114</td><td>0619722233</td><td>tim.de.boer@voorbeeldmail.nl</td></tr><tr><td>VHE-40213</td><td>Churchillweg 6</td><td>6706 AB</td><td class="mono">289010000702121</td><td></td><td>nadia.smit@voorbeeldmail.nl</td></tr><tr><td>VHE-40214</td><td>Churchillweg 8</td><td>6706 AB</td><td class="mono">289010000702128</td><td>0617784483</td><td>els.kramer@voorbeeldmail.nl</td></tr><tr><td>VHE-40215</td><td>Churchillweg 10</td><td>6706 AB</td><td class="mono">289010000702135</td><td>0638816302</td><td>henk.smit@voorbeeldmail.nl</td></tr><tr><td>VHE-40216</td><td>Churchillweg 12</td><td>6706 AB</td><td class="mono">289010000702142</td><td></td><td></td></tr><tr><td>VHE-40217</td><td>Churchillweg 14</td><td>6706 AB</td><td class="mono">289010000702149</td><td>0642301241</td><td>pieter.yilmaz@voorbeeldmail.nl</td></tr><tr><td>VHE-40218</td><td>Churchillweg 16</td><td>6706 AB</td><td class="mono">289010000702156</td><td>0666978001</td><td>fatma.smit@voorbeeldmail.nl</td></tr><tr><td>VHE-40219</td><td>Churchillweg 18</td><td>6706 AB</td><td class="mono">289010000702163</td><td>0685893910</td><td></td></tr></tbody>
-        </table>
-      </div>
-      <div class="foot"><button class="emma ghost" data-chat>Emma, check deze lijst voor Bessy</button></div>
-    </section>
-  </div>
+
+  <section>
+    <div class="sh"><div><h2>Wat Emma ziet</h2><p>Nagebootste systemen, opgebouwd volgens jullie mappenstructuur, checklist en opnameformulier.</p></div></div>
+    <div class="bento">
+      <div class="box tall" id="tschijf"><h3>T-schijf <span class="chip">complexdossier</span></h3><p class="sub">C-2417 Rijnstraat 2-48 Ede · 24 woningen · Woonstichting Rijnvallei</p><div class="path">T:\Woningen\Projecten\2026\Rijnvallei\C-2417 Rijnstraat Ede</div><details><summary><span>1) Projectdossier</span><b>4</b></summary><ul><li class=""><span>Projectdossier</span><b>1</b></li><li class=""><span>Algemeen toelichtingsbestand</span><b>1</b></li><li class=""><span>Referetiedossier</span><b>2</b></li></ul></details><details><summary><span>2) Aangeleverde info</span><b>0</b></summary><ul><li class="empty"><span>Bijlage 4</span><b>0</b></li></ul></details><details><summary><span>3) Tekeningen</span><b>3</b></summary><ul><li class=""><span>Tekeningen</span><b>3</b></li></ul></details><details><summary><span>4) Inspectie</span><b>28</b></summary><ul><li class=""><span>Berging</span><b>2</b></li><li class=""><span>Binnen</span><b>14</b></li><li class=""><span>Buiten</span><b>8</b></li><li class="empty"><span>Garage</span><b>0</b></li><li class=""><span>Opnameformulier (Type)</span><b>2</b></li><li class=""><span>Portiek</span><b>2</b></li></ul></details><details><summary><span>5) Algemeen</span><b>10</b></summary><ul><li class=""><span>Belemmeringen</span><b>2</b></li><li class=""><span>Bouwjaar</span><b>1</b></li><li class=""><span>GBO</span><b>1</b></li><li class=""><span>Gebouwhoogte</span><b>1</b></li><li class=""><span>Gebouwmassa</span><b>1</b></li><li class="empty"><span>HWA - VWA</span><b>0</b></li><li class=""><span>Orientatie</span><b>1</b></li><li class=""><span>qv10</span><b>1</b></li><li class="empty"><span>Renovatiejaar</span><b>0</b></li><li class=""><span>Schematisering</span><b>1</b></li><li class=""><span>Thermische bruggen</span><b>1</b></li></ul></details><details><summary><span>6) Bouwkundig</span><b>7</b></summary><ul><li class=""><span>Beglazing</span><b>1</b></li><li class=""><span>Dak</span><b>1</b></li><li class=""><span>Deur</span><b>1</b></li><li class=""><span>Gevel</span><b>2</b></li><li class=""><span>Paneel</span><b>1</b></li><li class=""><span>Vloer</span><b>1</b></li></ul></details><details><summary><span>7) Installaties</span><b>5</b></summary><ul><li class="empty"><span>Koeling</span><b>0</b></li><li class=""><span>Tapwater</span><b>2</b></li><li class=""><span>Ventilatie</span><b>1</b></li><li class=""><span>Verwarming</span><b>2</b></li><li class="empty"><span>Zonne energie</span><b>0</b></li></ul></details><details><summary><span>8) EPA &amp; RVO</span><b>4</b></summary><ul><li class=""><span>Epa bestand</span><b>1</b></li><li class=""><span>Excel rapportage</span><b>1</b></li><li class=""><span>Labels en Mails</span><b>1</b></li><li class=""><span>Monitoringsbestand</span><b>1</b></li></ul></details><details><summary><span>9) Advieswerk</span><b>0</b></summary><ul><li class="empty"><span>Advieswerk</span><b>0</b></li></ul></details></div>
+      <div class="box wide" id="projecten"><h3>Projecten <span class="chip">geregistreerd bij RVO</span></h3><p class="sub">Per project: geregistreerd van het aantal adressen</p><div class="pr"><div><b>P-2408</b><small>Woonstichting Heuvelrug, Rhenen</small></div><div class="bar"><i style="width:33%"></i></div><div class="num">40<small>/120</small></div></div><div class="pr"><div><b>P-2417</b><small>Woonstichting Rijnvallei, Ede</small></div><div class="bar"><i style="width:75%"></i></div><div class="num">18<small>/24</small></div></div><div class="pr"><div><b>P-2431</b><small>Stichting Veense Woningen, Veenendaal</small></div><div class="bar"><i style="width:100%"></i></div><div class="num">16<small>/16</small></div></div><div class="pr"><div><b>P-2422</b><small>Wooncorporatie Gelderse Vallei, Wageningen</small></div><div class="bar"><i style="width:0%"></i></div><div class="num">0<small>/30</small></div></div><div class="pr"><div><b>P-2399</b><small>Woonstichting De Vallei, Barneveld</small></div><div class="bar"><i style="width:100%"></i></div><div class="num">40<small>/40</small></div></div></div>
+      <div class="box" id="bessy"><h3>Bessy <span class="chip">planning vrijdag</span></h3><p class="sub">Afspraken per inspecteur, vrije blokken in groen</p><div class="day"><div class="dh"><b>Kees Jansen</b><small>vr 4 december 2026</small></div><ul><li class=""><time>08:30</time><span>Fazantenlaan 2</span></li><li class=""><time>09:30</time><span>Fazantenlaan 6</span></li><li class=""><time>10:30</time><span>Fazantenlaan 14 (Anouk de Groot)</span></li><li class=""><time>11:30</time><span>Fazantenlaan 10</span></li><li class=""><time>13:00</time><span>Fazantenlaan 22 (Bram Visser)</span></li><li class=""><time>14:00</time><span>Fazantenlaan 18</span></li><li class="free"><time>16:00</time><span>vrij</span></li></ul></div><div class="day"><div class="dh"><b>Ruud Verhoef</b><small>vr 4 december 2026</small></div><ul><li class=""><time>08:30</time><span>Merelstraat 3, Rhenen</span></li><li class=""><time>09:30</time><span>Merelstraat 5, Rhenen</span></li><li class=""><time>10:30</time><span>Merelstraat 9, Rhenen (Samira El Amrani)</span></li><li class="free"><time>13:00</time><span>vrij</span></li><li class=""><time>14:00</time><span>Merelstraat 11, Rhenen</span></li><li class="free"><time>15:00</time><span>vrij</span></li></ul></div></div>
+      <div class="box" id="adreslijst"><h3>Adreslijst <span class="chip opdrachtgever">Gelderse Vallei</span></h3><p class="sub">Aangeleverd 27 nov · eerste 8 van 31 regels</p><table><thead><tr><th>Adres</th><th>Postcode</th><th>BAG-id</th><th>Telefoon</th></tr></thead><tbody><tr><td>Churchillweg 2</td><td>6706 AB</td><td class="mono">289010000702107</td><td>0662992312</td></tr><tr><td>Churchillweg 4</td><td>6706 AB</td><td class="mono">289010000702114</td><td>0619722233</td></tr><tr><td>Churchillweg 6</td><td>6706 AB</td><td class="mono">289010000702121</td><td><em>leeg</em></td></tr><tr><td>Churchillweg 8</td><td>6706 AB</td><td class="mono">289010000702128</td><td>0617784483</td></tr><tr><td>Churchillweg 10</td><td>6706 AB</td><td class="mono">289010000702135</td><td>0638816302</td></tr><tr><td>Churchillweg 12</td><td>6706 AB</td><td class="mono">289010000702142</td><td><em>leeg</em></td></tr><tr><td>Churchillweg 14</td><td>6706 AB</td><td class="mono">289010000702149</td><td>0642301241</td></tr><tr><td>Churchillweg 16</td><td>6706 AB</td><td class="mono">289010000702156</td><td>0666978001</td></tr></tbody></table></div>
+      <div class="box wide" id="mailbox" style="grid-column:1/-1"><h3>Mailbox projectbureau <span class="chip">5 berichten</span></h3><p class="sub">Bewoners en opdrachtgevers</p><div class="mails"><div class="mail"><div class="mh"><span class="mid">M1</span><b>Anouk de Groot</b><span class="chip bewoner">bewoner</span><time>wo 2 december 2026</time></div><div class="ms">Afspraak energielabel</div><p>Goedemorgen, ik zag in jullie sms dat de opname voor het energielabel vrijdag om half 11 is. Dan ben ik op mijn werk. Ik ben pas na vier uur thuis, kan het ook later op de dag? Groet, Anouk de Groot</p></div><div class="mail"><div class="mh"><span class="mid">M2</span><b>Bram Visser</b><span class="chip bewoner">bewoner</span><time>wo 2 december 2026</time></div><div class="ms">Afzeggen</div><p>Ik lig met griep in bed, vrijdag om 1 uur gaat niet lukken. Volgende week kan wel. Bram Visser</p></div><div class="mail"><div class="mh"><span class="mid">M3</span><b>Samira El Amrani</b><span class="chip bewoner">bewoner</span><time>wo 2 december 2026</time></div><div class="ms">Vraag over de opname</div><p>Hallo, ik heb vrijdag een afspraak. Moet ik nog iets voorbereiden? En hoe lang duurt het ongeveer? Groetjes, Samira</p></div><div class="mail"><div class="mh"><span class="mid">M4</span><b>Ilse van Dam</b><span class="chip opdrachtgever">opdrachtgever</span><time>wo 2 december 2026</time></div><div class="ms">Stand van zaken Rijnstraat Ede</div><p>Hoi, hoe ver zijn jullie met de Rijnstraat in Ede? Wij willen de labels graag voor de jaarafsluiting in ons systeem hebben. Kunnen jullie de labels die klaar zijn alvast sturen? Groet, Ilse</p></div><div class="mail"><div class="mh"><span class="mid">M5</span><b>Linda Hoekstra</b><span class="chip opdrachtgever">opdrachtgever</span><time>vr 27 november 2026</time></div><div class="ms">Adreslijst opdracht P-2422 Wageningen</div><p>Hoi, hierbij de adreslijst voor de energielabels in Wageningen. Laat maar weten als jullie nog iets nodig hebben.</p></div></div></div>
+    </div>
+  </section>
+
+  <section id="volgende">
+    <div class="sh"><div><h2>Ook besproken, volgende stap</h2><p>Uit het gesprek van 26 november, nog niet in deze demo.</p></div></div>
+    <div class="next">
+      <div><b>Foto's automatisch in de juiste map</b><span>Emma herkent wat er op een foto staat (ketel, glas, gevel) en zet hem in de juiste map van de complexmap.</span></div>
+      <div><b>Invoer in Vabi via een robot</b><span>Na de cloudmigratie van Vabi (Entra ID) kan Emma de conceptinvoer zelf in Vabi zetten.</span></div>
+      <div><b>Live voortgang voor opdrachtgevers</b><span>Opdrachtgevers vragen Emma zelf hoe hun project ervoor staat, in plaats van een maandelijkse Excel.</span></div>
+      <div><b>Capaciteit bij een nieuwe opdracht</b><span>Past een nieuwe opdracht in de planning? Samen met VPlan, zodra dat er is.</span></div>
+      <div><b>Kwaliteitsverklaringen opzoeken</b><span>Bij een toestel of isolatie de kwaliteitsverklaring zoeken en het nummer klaarzetten.</span></div>
+      <div><b>T-schijf doorzoekbaar</b><span>Een indexering op de fileserver, zodat Emma zonder cloudmigratie in alle dossiers kan zoeken.</span></div>
+    </div>
+  </section>
+  <footer>Demo voor INNAX Woningen, gebouwd op de checklist mappenstructuur EPA-W 2026.1, de handleiding en het opnameformulier van INNAX. Alle adressen, namen, bewoners en projecten zijn verzonnen.</footer>
 </main>
-<footer>Demo voor INNAX Woningen · gebouwd op de checklist mappenstructuur EPA-W 2026.1, de handleiding en het opnameformulier van INNAX · alle adressen, namen en projecten zijn verzonnen</footer>
+</div>
+<div class="toast" id="toast">Gekopieerd. Plak de vraag in de chat met ⌘V.</div>
 <script>
   window.NeopleChat = window.NeopleChat || { q: [] };
   ['open','close','toggle','setContext','on'].forEach(function (m) {
     if (!window.NeopleChat[m]) window.NeopleChat[m] = function () { window.NeopleChat.q.push([m].concat([].slice.call(arguments))); };
   });
-  document.querySelectorAll('[data-chat]').forEach(function (b) { b.onclick = function () { window.NeopleChat.open(); }; });
+  var toast = document.getElementById('toast'), tmr;
+  function show(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(tmr); tmr = setTimeout(function(){ toast.classList.remove('show'); }, 2600); }
+  document.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { window.NeopleChat.open(); }; });
+  document.querySelectorAll('.q').forEach(function (b) {
+    b.onclick = function () {
+      var q = b.getAttribute('data-q');
+      var done = function(){ show('Gekopieerd. Plak de vraag in de chat met ⌘V.'); window.NeopleChat.open(); };
+      try { navigator.clipboard.writeText(q).then(done, function(){ show('Typ in de chat: ' + q); window.NeopleChat.open(); }); } catch (e) { show('Typ in de chat: ' + q); window.NeopleChat.open(); }
+    };
+  });
+  document.querySelectorAll('.pill').forEach(function (p) {
+    p.onclick = function () {
+      document.querySelectorAll('.pill').forEach(function (x) { x.classList.toggle('on', x === p); });
+      var f = p.getAttribute('data-f');
+      document.querySelectorAll('.sc').forEach(function (c) { c.style.display = (f === 'all' || c.getAttribute('data-p') === f) ? '' : 'none'; });
+    };
+  });
+  var links = document.querySelectorAll('nav a');
+  links.forEach(function (a) { a.addEventListener('click', function () { links.forEach(function (x) { x.classList.toggle('on', x === a); }); }); });
 </script>
 <script src="https://chat.endpoints.neople-chat.cloud.goog/v1/widget.js" data-widget="wk_BPBxM10rp67gHPrjUC5feM" data-language="nl" async></script>
 </body>
