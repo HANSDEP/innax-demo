@@ -102,6 +102,15 @@ body[data-view=side] .wrap{margin-right:440px;margin-left:auto}
 body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid var(--line);background:#fbfaf7}
 #side .sh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 #side .sh img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
+#side .sh .ok{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2ecc71;margin-right:6px;vertical-align:middle}
+#side .sbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}#side .sbtn:hover{border-color:var(--ink)}
+#side .sbtn svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.6}
+#side .sb{flex:1;display:flex;min-height:0}
+#side .tc-log{padding:18px 16px}#side .tc-typing{padding:0 16px 6px}#side .tc-in{margin:0 16px 16px;border-radius:999px;border:1px solid var(--line);padding:5px 5px 5px 16px}
+#side .tc-in button{background:var(--ink);border-radius:999px;padding:7px 14px}#side .tc-typing i{background:var(--blue)}
+#side .tc-b{border-radius:14px;box-shadow:none;border:1px solid var(--line);font-size:13.5px;color:var(--ink)}#side .tc-row.me .tc-b{background:var(--ink);color:#fff;border-color:var(--ink)}
+#side .tc-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;color:var(--mut)}#side .tc-meta b{color:var(--ink)}
+#side .tc-row img{width:28px;height:28px}
 #side iframe,#teams iframe{flex:1;border:0;width:100%;background:transparent}
 
 .tc{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
@@ -198,7 +207,7 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
 
   <footer class="mono">INNAX Woningen × Neople · demo · alle adressen en namen zijn verzonnen</footer>
 </div>
-<aside id="side"><div class="sh"><img src="nora.png" alt=""><div><b>Emma</b><div class="mono">zijbalk in de werkplek</div></div></div></aside>
+<aside id="side"><div class="sh"><img src="nora.png" alt=""><div style="flex:1"><b>Emma</b><div class="mono"><i class="ok"></i>online · team Woningen</div></div><button class="sbtn" data-talk title="Videobellen"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></button></div><div id="sidebody" class="sb"></div></aside>
 <div id="teams">
   <div class="t-rail">
     <a href="#"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg>Activiteit</a>
@@ -263,14 +272,16 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
       if(m.sender_type==='customer'||m.sender_type==='visitor') return; if(m.body&&m.body.trim()){ addMsg(false,m.body); waiting=false; typing(false);} }); }).catch(function(){}); }
   function send(q){ if(!q||!conv) return; addMsg(true,q); waiting=true; typing(true);
     api('POST','/v1/conversations/'+conv+'/messages',{body:q}).then(function(m){ seen[m.id]=1; }).catch(function(){ typing(false); addMsg(false,'Er ging iets mis, probeer het nog eens.'); }); }
-  function teams(){
-    var body=document.getElementById('teamsbody');
-    body.innerHTML='<div class="tc"><div class="tc-log" id="tclog"></div><div class="tc-typing" id="tctyp"></div><form class="tc-in" id="tcf"><input id="tci" placeholder="Typ een bericht" autocomplete="off"><button>Verzenden</button></form></div>';
+  function nativeChat(body,ph){
+    body.innerHTML='<div class="tc"><div class="tc-log" id="tclog"></div><div class="tc-typing" id="tctyp"></div><form class="tc-in" id="tcf"><input id="tci" placeholder="'+ph+'" autocomplete="off"><button>Verzenden</button></form></div>';
     api('POST','/v1/widgets/'+KEY+'/conversations',{language:'nl',page_url:location.href}).then(function(d){ conv=d.conversation.id; tok=d.visitor_token;
         d.messages.forEach(function(m){ seen[m.id]=1; if(m.body&&m.sender_type!=='customer') addMsg(false,m.body); });
         poller=setInterval(poll,2500); })
       .catch(function(){ body.innerHTML=''; mount(body); });
     document.getElementById('tcf').onsubmit=function(ev){ ev.preventDefault(); var i=document.getElementById('tci'); send(i.value.trim()); i.value=''; };
+  }
+  function teams(){
+    nativeChat(document.getElementById('teamsbody'),'Typ een bericht');
     var tq=document.getElementById('tq'); document.querySelectorAll('.cols .q:not(.f)').forEach(function(b){ var c=document.createElement('button'); c.className='tq'; c.textContent=b.getAttribute('data-q'); c.onclick=function(){ conv?send(c.textContent):show('Typ in de chat: '+c.textContent); }; tq.appendChild(c); });
   }
   function callOverlay(){ var ov=document.getElementById('callov'); ov.classList.add('on'); var f=ov.querySelector('iframe');
@@ -279,11 +290,12 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
     else f.contentWindow.postMessage({type:'nc:talk'},O); }
   document.getElementById('callx').onclick=function(){ document.getElementById('callov').classList.remove('on'); };
   function openChat(){ if(view==='web') window.NeopleChat.open(); }
-  function talk(){ if(view==='web') window.NeopleChat.talk(); else if(view==='side'&&frame) frame.contentWindow.postMessage({type:'nc:talk'},O); else callOverlay(); }
+  function talk(){ if(view==='web') window.NeopleChat.talk(); else callOverlay(); }
   document.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ view==='web'?openChat():show('Emma staat al open'); }; });
   document.querySelectorAll('[data-talk]').forEach(function(b){ b.onclick=talk; });
   document.addEventListener('click',function(ev){ var b=ev.target.closest('.q'); if(!b) return;
     var q=b.getAttribute('data-q');
+    if(view==='side'&&conv){ send(q); return; }
     var ok=function(){ show('Gekopieerd · plak met ⌘V'); openChat(); };
     var no=function(){ show('Typ in de chat: '+q); openChat(); };
     try{ navigator.clipboard.writeText(q).then(ok,no); }catch(e){ no(); } });
