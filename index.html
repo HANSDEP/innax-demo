@@ -99,19 +99,26 @@ footer{padding:22px 0 90px}
 /* sidebar view */
 #side{display:none}
 body[data-view=side] .wrap{margin-right:440px;margin-left:auto}
-body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid var(--line);background:#fbfaf7}
-#side .sh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-#side .sh img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
-#side .sh .ok{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2ecc71;margin-right:6px;vertical-align:middle}
-#side .sbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}#side .sbtn:hover{border-color:var(--ink)}
-#side .sbtn svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.6}
+body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid #e0e0e0;background:#f5f5f5;font-family:"Segoe UI",Inter,system-ui,sans-serif;box-shadow:-8px 0 30px -20px rgba(0,0,0,.25)}
+#side .tbar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:#ebebeb;border-bottom:1px solid #e0e0e0;font-size:12px;color:#424242}
+#side .tbar .ic{width:20px;height:20px;border-radius:5px;background:#5b5fc7;display:grid;place-items:center}
+#side .tbar .ic svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2}
+#side .tbar .sp{flex:1}#side .tbar .x{color:#616161;font-size:16px;line-height:1}
+#side .sh{display:flex;align-items:center;gap:10px;padding:12px 14px 0;background:#fff}
+#side .av{position:relative;width:34px;height:34px;flex:none}
+#side .av img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
+#side .av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#6bb700;border:2px solid #fff}
+#side .sh b{font-size:15px;font-weight:600;color:#242424}
+#side .sh .app{font-size:9px;border:1px solid #c7c7c7;border-radius:3px;padding:0 3px;margin-left:6px;color:#616161;vertical-align:2px}
+#side .sh small{display:block;font-size:12px;color:#616161}
+#side .call{display:inline-flex;align-items:center;gap:6px;border:1px solid #d1d1d1;background:#fff;border-radius:4px;padding:6px 10px;font:inherit;font-size:13px;color:#242424;cursor:pointer}
+#side .call:hover{border-color:#5b5fc7;color:#5b5fc7}#side .call svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+#side .stabs{display:flex;gap:18px;padding:10px 14px 0 58px;background:#fff;border-bottom:1px solid #e0e0e0;font-size:13px;color:#616161}
+#side .stabs span{padding-bottom:9px}#side .stabs span.on{color:#242424;font-weight:600;box-shadow:inset 0 -2px 0 #5b5fc7}
 #side .sb{flex:1;display:flex;min-height:0}
-#side .tc-log{padding:18px 16px}#side .tc-typing{padding:0 16px 6px}#side .tc-in{margin:0 16px 16px;border-radius:999px;border:1px solid var(--line);padding:5px 5px 5px 16px}
-#side .tc-in button{background:var(--ink);border-radius:999px;padding:7px 14px}#side .tc-typing i{background:var(--blue)}
-#side .tc-b{border-radius:14px;box-shadow:none;border:1px solid var(--line);font-size:13.5px;color:var(--ink)}#side .tc-row.me .tc-b{background:var(--ink);color:#fff;border-color:var(--ink)}
-#side .tc-meta{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;color:var(--mut)}#side .tc-meta b{color:var(--ink)}
-#side .tc-row img{width:28px;height:28px}
-#side iframe,#teams iframe{flex:1;border:0;width:100%;background:transparent}
+#side .tc-log{padding:16px 14px}#side .tc-typing{padding:0 14px 6px}#side .tc-in{margin:0 12px 14px}
+#side .tc-row img{width:28px;height:28px}#side .tc-b{font-size:13.5px}
+#side iframe{flex:1;border:0;width:100%;background:transparent}
 
 .tc{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
 .tc-log{flex:1;overflow:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px}
@@ -132,38 +139,7 @@ body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top
 .callov.on{display:flex}.callov iframe{width:460px;height:720px;border:0;border-radius:18px;background:transparent}
 .callov button{position:absolute;top:18px;right:22px}
 .t-body{flex-direction:column}
-/* teams view */
-#teams{display:none}
-body[data-view=teams]{overflow:hidden}
-body[data-view=teams] .wrap > section, body[data-view=teams] .wrap > footer{display:none}
-body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-index:3;grid-template-columns:64px 280px 1fr 300px;background:#f5f5f5;font-family:"Segoe UI",Inter,system-ui,sans-serif}
-.t-rail{background:#ebebeb;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;border-right:1px solid #e0e0e0}
-.t-rail a{width:52px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#616161;border-radius:6px;text-decoration:none}
-.t-rail a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
-.t-rail a.on{color:#5b5fc7;background:#fff;box-shadow:inset 3px 0 0 #5b5fc7}
-.t-rail img{width:26px;height:26px;border-radius:6px;object-fit:cover;object-position:top;background:#e8f5fb}
-.t-list{background:#f5f5f5;border-right:1px solid #e0e0e0;padding:14px 10px;overflow:auto}
-.t-list h5{margin:4px 8px 12px;font-size:18px;font-weight:600}
-.t-list small{display:block;margin:14px 8px 6px;font-size:11px;color:#616161;font-weight:600}
-.t-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:6px;font-size:13px;color:#242424}
-.t-item.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.t-item .av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:#8f8f8f;overflow:hidden;position:relative}
-.t-item .av img{width:100%;height:100%;object-fit:cover;object-position:top;background:#e8f5fb}
-.t-item .av:after{content:"";position:absolute;right:0;bottom:0;width:9px;height:9px;border-radius:50%;background:#6bb700;border:2px solid #f5f5f5}
-.t-item b{display:block;font-weight:600}.t-item span{color:#616161;font-size:12px}
-.t-item .app{font-size:9px;border:1px solid #c7c7c7;border-radius:3px;padding:0 3px;margin-left:5px;color:#616161;font-weight:400}
-.t-main{display:flex;flex-direction:column;background:#fff;min-width:0}
-.t-head{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid #e0e0e0}
-.t-head img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
-.t-head b{font-size:15px}.t-tabs{display:flex;gap:18px;margin-left:16px;font-size:14px;color:#616161}
-.t-tabs span.on{color:#242424;font-weight:600;box-shadow:inset 0 -2px 0 #5b5fc7;padding-bottom:12px;margin-bottom:-12px}
-.t-body{flex:1;display:flex;align-items:center;background:#f5f5f5;min-height:0}
-.t-body iframe{max-width:560px}
-.t-side{border-left:1px solid #e0e0e0;background:#fff;padding:16px;overflow:auto}
-.t-side h6{margin:0 0 10px;font-size:13px;font-weight:600}
-.tq{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:9px 0;font:inherit;font-size:13px;color:#242424;cursor:pointer}.tq:hover{color:#5b5fc7}
-@media (max-width:1180px){body[data-view=teams] #teams{grid-template-columns:64px 230px 1fr}.t-side{display:none}}
-@media (max-width:900px){body[data-view=side] .wrap{margin-right:auto}body[data-view=side] #side{display:none}body[data-view=teams] #teams{grid-template-columns:1fr}.t-rail,.t-list{display:none}}
+@media (max-width:900px){body[data-view=side] .wrap{margin-right:auto}body[data-view=side] #side{display:none}}
 
 @media (max-width:1080px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.hubwrap{grid-template-columns:1fr}}
 @media (max-width:640px){.wrap{padding:0 16px}.cols,.next{grid-template-columns:1fr}h1{font-size:50px}header .mono{display:none}body:before{display:none}.who{grid-template-columns:150px 1fr}.nora{height:280px}.nora img{height:270px}.stage{grid-template-columns:1fr}.label{width:200px}}
@@ -175,7 +151,7 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
     <img src="innax-logo.png" alt="INNAX">
     <span class="mono"><b>Woningen</b> / Emma</span>
     <span class="sp"></span>
-    <nav class="views"><a href="?view=web" data-v="web">Website</a><a href="?view=side" data-v="side">Zijbalk</a><a href="?view=teams" data-v="teams">Teams</a></nav>
+    <nav class="views"><a href="?view=web" data-v="web">Website</a><a href="?view=teams" data-v="side">Teams</a></nav>
     <button class="btn" data-open>Vraag het Emma</button>
   </header>
 
@@ -207,36 +183,18 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
 
   <footer class="mono">INNAX Woningen × Neople · demo · alle adressen en namen zijn verzonnen</footer>
 </div>
-<aside id="side"><div class="sh"><img src="nora.png" alt=""><div style="flex:1"><b>Emma</b><div class="mono"><i class="ok"></i>online · team Woningen</div></div><button class="sbtn" data-talk title="Videobellen"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></button></div><div id="sidebody" class="sb"></div></aside>
-<div id="teams">
-  <div class="t-rail">
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg>Activiteit</a>
-    <a href="#" class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</a>
-    <a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"/></svg>Teams</a>
-    <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
-    <a href="#"><img src="nora.png" alt="">Emma</a>
-  </div>
-  <div class="t-list">
-    <h5>Chat</h5>
-    <small>Vastgezet</small>
-    <div class="t-item on"><div class="av"><img src="nora.png" alt=""></div><div><b>Emma<span class="app">App</span></b><span>Digitale collega · team Woningen</span></div></div>
-    <small>Recent</small>
-    <div class="t-item"><div class="av" style="background:#c4314b">MW</div><div><b>Marloes de Wit</b><span>Rijnvallei heeft gereageerd</span></div></div>
-    <div class="t-item"><div class="av" style="background:#0f6cbd">RV</div><div><b>Ruud Verhoef</b><span>Ik ga vrijdag langs de Rijnstraat</span></div></div>
-    <div class="t-item"><div class="av" style="background:#107c41">TW</div><div><b>Team Woningen › Projecten</b><span>Emma: 40 woningen nog niet geregistreerd</span></div></div>
-  </div>
-  <div class="t-main">
-    <div class="t-head"><img src="nora.png" alt=""><b>Emma</b><div class="t-tabs"><span class="on">Chat</span><span>Dossiers</span><span>Planning</span></div><span class="sp" style="flex:1"></span><button class="btn light" data-talk style="padding:7px 14px"><span class="live"></span>Bellen</button></div>
-    <div class="t-body" id="teamsbody"></div>
-  </div>
-  <div class="t-side"><h6>Probeer in Teams</h6><p class="mono" style="margin:0 0 6px">klik = vraag sturen</p><div id="tq"></div><p class="mono" style="margin-top:14px">Voorbeeldweergave · in het echt een app in jullie Teams</p></div>
-</div>
+<aside id="side">
+  <div class="tbar"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Teams · app in de zijbalk<span class="sp"></span><span class="x">×</span></div>
+  <div class="sh"><span class="av"><img src="nora.png" alt=""></span><div style="flex:1"><b>Emma<span class="app">App</span></b><small>Digitale collega · team Woningen</small></div><button class="call" data-talk title="Videobellen"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Bellen</button></div>
+  <div class="stabs"><span class="on">Chat</span><span>Dossiers</span><span>Planning</span></div>
+  <div id="sidebody" class="sb"></div>
+</aside>
 <div class="callov" id="callov"><button class="btn" id="callx">Sluiten</button></div>
 <div class="toast" id="toast"></div>
 <script>
   var KEY='wk_BPBxM10rp67gHPrjUC5feM', O='https://chat.endpoints.neople-chat.cloud.goog';
   var view=(new URLSearchParams(location.search).get('view'))||'web';
-  if(['web','side','teams'].indexOf(view)<0) view='web';
+  if(view==='teams') view='side'; if(view!=='side') view='web';
   document.body.setAttribute('data-view',view);
   document.querySelectorAll('.views a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-v')===view); });
   var toast=document.getElementById('toast'), tmr, frame=null;
@@ -252,8 +210,7 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
     window.NeopleChat=window.NeopleChat||{q:[]};
     ['open','close','toggle','talk','setContext','on'].forEach(function(m){ if(!window.NeopleChat[m]) window.NeopleChat[m]=function(){ window.NeopleChat.q.push([m].concat([].slice.call(arguments))); }; });
     var sc=document.createElement('script'); sc.src=O+'/v1/widget.js'; sc.async=true; sc.setAttribute('data-widget',KEY); sc.setAttribute('data-language','nl'); document.body.appendChild(sc);
-  } else if(view==='side'){ nativeChat(document.getElementById('sidebody'),'Vraag het Emma'); }
-  else { teams(); }
+  } else if(view==='side'){ nativeChat(document.getElementById('sidebody'),'Typ een bericht'); }
 
   if(view!=='web'){ var qh=document.getElementById('qhint'); if(qh) qh.textContent=qh.textContent.replace('kopiëren + chat open','vraag stellen'); }
   function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
@@ -280,10 +237,6 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
         poller=setInterval(poll,2500); })
       .catch(function(){ body.innerHTML=''; mount(body); });
     document.getElementById('tcf').onsubmit=function(ev){ ev.preventDefault(); var i=document.getElementById('tci'); send(i.value.trim()); i.value=''; };
-  }
-  function teams(){
-    nativeChat(document.getElementById('teamsbody'),'Typ een bericht');
-    var tq=document.getElementById('tq'); document.querySelectorAll('.cols .q:not(.f)').forEach(function(b){ var c=document.createElement('button'); c.className='tq'; c.textContent=b.getAttribute('data-q'); c.onclick=function(){ conv?send(c.textContent):show('Typ in de chat: '+c.textContent); }; tq.appendChild(c); });
   }
   function callOverlay(){ var ov=document.getElementById('callov'); ov.classList.add('on'); var f=ov.querySelector('iframe');
     if(!f){ f=document.createElement('iframe'); f.allow='microphone; autoplay'; f.src=O+'/w/'+KEY+'?lang=nl&finish=prism'; ov.appendChild(f);
