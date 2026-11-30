@@ -73,6 +73,89 @@ li .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--blue);pa
 footer{padding:22px 0 90px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:5}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+.views{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.6)}
+.views a{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:999px}
+.views a.on{background:var(--ink);color:#fff}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 18px;position:relative}
+.step{position:relative}
+.sn{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sn span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--blue)}
+.sn i{flex:1;height:1px;background:var(--ink);position:relative}
+.sn i:after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.step:nth-child(5n) .sn i:after{display:none}
+.si{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;margin-bottom:6px}
+.step h4{margin:0 0 3px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.sys{font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:10px}
+.em{border-left:2px solid var(--blue);padding:2px 0 2px 10px;font-size:13px;color:#3d3c38;line-height:1.45}
+.em b{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:2px}
+.chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.chip.q{display:inline-block;width:auto;font-family:"JetBrains Mono",monospace;font-size:10.5px;border:1px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 8px;background:#fff}
+.chip.q:hover{background:var(--blue);color:#fff}
+.soon{display:inline-block;margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;border:1px dashed var(--mut);color:var(--mut);border-radius:99px;padding:2px 8px}
+.legend{display:flex;gap:18px;align-items:center;margin-top:26px}
+.legend span{display:flex;align-items:center;gap:7px}
+/* sidebar view */
+#side{display:none}
+body[data-view=side] .wrap{margin-right:440px;margin-left:auto}
+body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid var(--line);background:#fbfaf7}
+#side .sh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+#side .sh img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
+#side iframe,#teams iframe{flex:1;border:0;width:100%;background:transparent}
+
+.tc{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+.tc-log{flex:1;overflow:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px}
+.tc-row{display:flex;gap:10px;max-width:760px}
+.tc-row img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb;flex:none}
+.tc-meta{font-size:12px;color:#616161;margin-bottom:3px}.tc-meta b{color:#242424;margin-right:6px}
+.tc-b{background:#fff;border-radius:6px;padding:9px 13px;font-size:14px;line-height:1.5;color:#242424;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.tc-b p{margin:0 0 7px}.tc-b p:last-child{margin:0}.tc-b ul{margin:4px 0 7px;padding-left:18px}
+.tc-row.me{align-self:flex-end;flex-direction:row-reverse}.tc-row.me .tc-b{background:#e8ebfa}.tc-row.me .tc-meta{text-align:right}
+.tc-typing{font-size:12px;color:#616161;padding:0 40px 6px;min-height:20px}
+.tc-typing i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#5b5fc7;margin-right:3px;animation:bl 1s infinite}
+.tc-typing i:nth-child(2){animation-delay:.2s}.tc-typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.2}}
+.tc-in{display:flex;gap:8px;margin:0 40px 18px;border:1px solid #d1d1d1;border-bottom:2px solid #5b5fc7;border-radius:6px;background:#fff;padding:6px 6px 6px 12px}
+.tc-in input{flex:1;border:0;outline:0;font:inherit;font-size:14px}
+.tc-in button{border:0;background:#5b5fc7;color:#fff;border-radius:4px;padding:6px 12px;font:inherit;cursor:pointer}
+.callov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:center;justify-content:center}
+.callov.on{display:flex}.callov iframe{width:460px;height:720px;border:0;border-radius:18px;background:transparent}
+.callov button{position:absolute;top:18px;right:22px}
+.t-body{flex-direction:column}
+/* teams view */
+#teams{display:none}
+body[data-view=teams]{overflow:hidden}
+body[data-view=teams] .wrap > section, body[data-view=teams] .wrap > footer{display:none}
+body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-index:3;grid-template-columns:64px 280px 1fr 300px;background:#f5f5f5;font-family:"Segoe UI",Inter,system-ui,sans-serif}
+.t-rail{background:#ebebeb;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;border-right:1px solid #e0e0e0}
+.t-rail a{width:52px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#616161;border-radius:6px;text-decoration:none}
+.t-rail a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+.t-rail a.on{color:#5b5fc7;background:#fff;box-shadow:inset 3px 0 0 #5b5fc7}
+.t-rail img{width:26px;height:26px;border-radius:6px;object-fit:cover;object-position:top;background:#e8f5fb}
+.t-list{background:#f5f5f5;border-right:1px solid #e0e0e0;padding:14px 10px;overflow:auto}
+.t-list h5{margin:4px 8px 12px;font-size:18px;font-weight:600}
+.t-list small{display:block;margin:14px 8px 6px;font-size:11px;color:#616161;font-weight:600}
+.t-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:6px;font-size:13px;color:#242424}
+.t-item.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.t-item .av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:#8f8f8f;overflow:hidden;position:relative}
+.t-item .av img{width:100%;height:100%;object-fit:cover;object-position:top;background:#e8f5fb}
+.t-item .av:after{content:"";position:absolute;right:0;bottom:0;width:9px;height:9px;border-radius:50%;background:#6bb700;border:2px solid #f5f5f5}
+.t-item b{display:block;font-weight:600}.t-item span{color:#616161;font-size:12px}
+.t-item .app{font-size:9px;border:1px solid #c7c7c7;border-radius:3px;padding:0 3px;margin-left:5px;color:#616161;font-weight:400}
+.t-main{display:flex;flex-direction:column;background:#fff;min-width:0}
+.t-head{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid #e0e0e0}
+.t-head img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
+.t-head b{font-size:15px}.t-tabs{display:flex;gap:18px;margin-left:16px;font-size:14px;color:#616161}
+.t-tabs span.on{color:#242424;font-weight:600;box-shadow:inset 0 -2px 0 #5b5fc7;padding-bottom:12px;margin-bottom:-12px}
+.t-body{flex:1;display:flex;align-items:center;background:#f5f5f5;min-height:0}
+.t-body iframe{max-width:560px}
+.t-side{border-left:1px solid #e0e0e0;background:#fff;padding:16px;overflow:auto}
+.t-side h6{margin:0 0 10px;font-size:13px;font-weight:600}
+.tq{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee;padding:9px 0;font:inherit;font-size:13px;color:#242424;cursor:pointer}.tq:hover{color:#5b5fc7}
+@media (max-width:1180px){body[data-view=teams] #teams{grid-template-columns:64px 230px 1fr}.t-side{display:none}}
+@media (max-width:900px){body[data-view=side] .wrap{margin-right:auto}body[data-view=side] #side{display:none}body[data-view=teams] #teams{grid-template-columns:1fr}.t-rail,.t-list{display:none}}
+
 @media (max-width:1080px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.hubwrap{grid-template-columns:1fr}}
 @media (max-width:640px){.wrap{padding:0 16px}.cols,.next{grid-template-columns:1fr}h1{font-size:50px}header .mono{display:none}body:before{display:none}.who{grid-template-columns:150px 1fr}.nora{height:280px}.nora img{height:270px}.stage{grid-template-columns:1fr}.label{width:200px}}
 </style>
@@ -83,7 +166,7 @@ footer{padding:22px 0 90px}
     <img src="innax-logo.png" alt="INNAX">
     <span class="mono"><b>Woningen</b> / Emma</span>
     <span class="sp"></span>
-    <span class="mono">Demo · verzonnen data</span>
+    <nav class="views"><a href="?view=web" data-v="web">Website</a><a href="?view=side" data-v="side">Zijbalk</a><a href="?view=teams" data-v="teams">Teams</a></nav>
     <button class="btn" data-open>Vraag het Emma</button>
   </header>
 
@@ -103,50 +186,106 @@ footer{padding:22px 0 90px}
   </section>
 
   <section class="sec">
+    <div class="sec-h"><h2>Waar Emma meewerkt</h2><span class="mono">het labelproces van opdracht tot audit · klik op een nummer</span></div>
+    <div class="proc"><div class="step"><div class="sn"><span>01</span><i></i></div><svg viewBox="0 0 40 40" class="si"><path d="M8 11h24v18H8z"/><path d="M8 11l12 9 12-9"/></svg><h4>Opdracht binnen</h4><div class="sys">Mail · VPlan</div><div class="em"><b>Emma</b>Past het in de capaciteit?<span class="soon">straks</span><div class="chips"></div></div></div><div class="step"><div class="sn"><span>02</span><i></i></div><svg viewBox="0 0 40 40" class="si"><rect x="9" y="8" width="22" height="26"/><path d="M13 15h14M13 20h14M13 25h9"/></svg><h4>Adreslijst naar Bessy</h4><div class="sys">Excel · Bessy</div><div class="em"><b>Emma</b>Lijst checken, BAG herstellen, import klaarzetten<div class="chips"><button class="q chip" data-q="Check de adreslijst van Gelderse Vallei" title="Check de adreslijst van Gelderse Vallei">09</button></div></div></div><div class="step"><div class="sn"><span>03</span><i></i></div><svg viewBox="0 0 40 40" class="si"><rect x="8" y="10" width="24" height="22"/><path d="M8 16h24M14 7v6M26 7v6"/></svg><h4>Bewoners plannen</h4><div class="sys">Bessy · mailbox</div><div class="em"><b>Emma</b>Mails afhandelen, herplannen, gaten vullen<div class="chips"><button class="q chip" data-q="Wat staat er in de mailbox?" title="Wat staat er in de mailbox?">05</button><button class="q chip" data-q="Pak de mail van Anouk de Groot op" title="Pak de mail van Anouk de Groot op">06</button><button class="q chip" data-q="Bram Visser zegt af voor vrijdag, kun je dat regelen?" title="Bram Visser zegt af voor vrijdag, kun je dat regelen?">07</button><button class="q chip" data-q="Samira El Amrani vraagt wat ze moet voorbereiden" title="Samira El Amrani vraagt wat ze moet voorbereiden">08</button></div></div></div><div class="step"><div class="sn"><span>04</span><i></i></div><svg viewBox="0 0 40 40" class="si"><path d="M7 20L20 9l13 11"/><path d="M11 18v14h18V18"/><rect x="17" y="24" width="6" height="8"/></svg><h4>Opname in de woning</h4><div class="sys">Formulier · camera</div><div class="em"><b>Emma</b>Dagstart en open punten meenemen<div class="chips"><button class="q chip" data-q="Wat staat er vrijdag voor Ruud?" title="Wat staat er vrijdag voor Ruud?">03</button></div></div></div><div class="step"><div class="sn"><span>05</span><i></i></div><svg viewBox="0 0 40 40" class="si"><path d="M7 12h10l3 3h13v16H7z"/></svg><h4>Naar de T-schijf</h4><div class="sys">T-schijf</div><div class="em"><b>Emma</b>Formulier uitlezen, foto&#x27;s in de juiste map<div class="chips"><button class="q chip" data-q="Zet het opnameformulier van Type B om naar Vabi-invoer" title="Zet het opnameformulier van Type B om naar Vabi-invoer">02</button></div></div></div><div class="step"><div class="sn"><span>06</span><i></i></div><svg viewBox="0 0 40 40" class="si"><rect x="10" y="8" width="20" height="26"/><path d="M14 17l3 3 6-6M14 27h12"/></svg><h4>Dossier op orde</h4><div class="sys">Checklist 2026.1</div><div class="em"><b>Emma</b>Dossiercheck op 38 punten, historie per adres<div class="chips"><button class="q chip" data-q="Kun je het dossier van C-2417 checken?" title="Kun je het dossier van C-2417 checken?">01</button><button class="q chip" data-q="Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?" title="Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?">04</button></div></div></div><div class="step"><div class="sn"><span>07</span><i></i></div><svg viewBox="0 0 40 40" class="si"><rect x="7" y="9" width="26" height="18"/><path d="M14 33h12M20 27v6M12 15h8M12 20h14"/></svg><h4>Invoer in Vabi</h4><div class="sys">Vabi</div><div class="em"><b>Emma</b>Conceptinvoer vanuit het formulier<div class="chips"><button class="q chip" data-q="Zet het opnameformulier van Type B om naar Vabi-invoer" title="Zet het opnameformulier van Type B om naar Vabi-invoer">02</button></div></div></div><div class="step"><div class="sn"><span>08</span><i></i></div><svg viewBox="0 0 40 40" class="si"><path d="M8 12h24v16H8z"/><path d="M8 12l12 9 12-9"/><circle cx="31" cy="27" r="5"/></svg><h4>Bewijslast opdrachtgever</h4><div class="sys">Mail</div><div class="em"><b>Emma</b>Opvragen, opvolgen, opdrachtgever informeren<div class="chips"><button class="q chip" data-q="Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat" title="Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat">10</button><button class="q chip" data-q="Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december" title="Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december">11</button></div></div></div><div class="step"><div class="sn"><span>09</span><i></i></div><svg viewBox="0 0 40 40" class="si"><circle cx="20" cy="20" r="12"/><path d="M14 20l4 4 8-8"/></svg><h4>Registratie RVO</h4><div class="sys">EP Online</div><div class="em"><b>Emma</b>Termijnen en voortgang bewaken<div class="chips"><button class="q chip" data-q="Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?" title="Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?">12</button></div></div></div><div class="step"><div class="sn"><span>10</span><i></i></div><svg viewBox="0 0 40 40" class="si"><path d="M9 32h22"/><rect x="11" y="20" width="4" height="12"/><rect x="18" y="14" width="4" height="18"/><rect x="25" y="9" width="4" height="23"/></svg><h4>Oplevering en audit</h4><div class="sys">Afas · Excel</div><div class="em"><b>Emma</b>Factureren en interne audit<div class="chips"><button class="q chip" data-q="Wat kunnen we deze maand factureren?" title="Wat kunnen we deze maand factureren?">13</button><button class="q chip" data-q="Doe de interne audit van deze maand" title="Doe de interne audit van deze maand">14</button></div></div></div></div>
+    <div class="legend mono"><span><i style="width:14px;height:2px;background:var(--blue);display:inline-block"></i>Emma helpt</span><span><i style="width:16px;height:12px;border:1px dashed var(--mut);border-radius:9px;display:inline-block"></i>volgende stap</span><span>01–14 = vragen hierboven</span></div>
+  </section>
+
+  <section class="sec">
     <div class="sec-h"><h2>Probeer</h2><span class="mono">14 vragen · klik = kopiëren + chat open</span></div>
     <div class="cols"><div class="col"><div class="role"><svg viewBox="0 0 40 40"><rect x="7" y="13" width="26" height="18" rx="3"/><circle cx="20" cy="22" r="5.5"/><path d="M14 13l2.5-4h7l2.5 4"/><circle cx="29" cy="17" r="1" class="f"/></svg><span>Inspecteur</span></div><ol><li><span class="n">01</span><div><button class="q" data-q="Kun je het dossier van C-2417 checken?">Kun je het dossier van C-2417 checken?</button><button class="q f" data-q="Ja, zet die mail aan Ilse maar klaar">↳ Ja, zet die mail aan Ilse maar klaar</button><span class="h">38 checkpunten</span></div></li><li><span class="n">02</span><div><button class="q" data-q="Zet het opnameformulier van Type B om naar Vabi-invoer">Zet het opnameformulier van Type B om naar Vabi-invoer</button><span class="h">formulier → Vabi</span></div></li><li><span class="n">03</span><div><button class="q" data-q="Wat staat er vrijdag voor Ruud?">Wat staat er vrijdag voor Ruud?</button><span class="h">dagstart</span></div></li><li><span class="n">04</span><div><button class="q" data-q="Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?">Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?</button><span class="h">historie 2021</span></div></li></ol></div><div class="col"><div class="role"><svg viewBox="0 0 40 40"><rect x="7" y="10" width="26" height="23" rx="3"/><path d="M7 17h26M14 7v6M26 7v6"/><rect x="12" y="21" width="5" height="4" class="f"/><path d="M21 23h7M12 29h16"/></svg><span>Planning</span></div><ol><li><span class="n">05</span><div><button class="q" data-q="Wat staat er in de mailbox?">Wat staat er in de mailbox?</button><span class="h">5 berichten</span></div></li><li><span class="n">06</span><div><button class="q" data-q="Pak de mail van Anouk de Groot op">Pak de mail van Anouk de Groot op</button><button class="q f" data-q="Ja, verzet hem maar naar vrijdag 16:00">↳ Ja, verzet hem maar naar vrijdag 16:00</button><span class="h">verzetten in Bessy</span></div></li><li><span class="n">07</span><div><button class="q" data-q="Bram Visser zegt af voor vrijdag, kun je dat regelen?">Bram Visser zegt af voor vrijdag, kun je dat regelen?</button><span class="h">gat vullen</span></div></li><li><span class="n">08</span><div><button class="q" data-q="Samira El Amrani vraagt wat ze moet voorbereiden">Samira El Amrani vraagt wat ze moet voorbereiden</button><span class="h">vraag bewoner</span></div></li></ol></div><div class="col"><div class="role"><svg viewBox="0 0 40 40"><path d="M6 12h10l3 3h15v16H6z"/><path d="M6 19h28"/><circle cx="27" cy="25" r="2" class="f"/></svg><span>Projectleider</span></div><ol><li><span class="n">09</span><div><button class="q" data-q="Check de adreslijst van Gelderse Vallei">Check de adreslijst van Gelderse Vallei</button><button class="q f" data-q="Zet de mail aan Linda maar klaar">↳ Zet de mail aan Linda maar klaar</button><span class="h">BAG + Bessy</span></div></li><li><span class="n">10</span><div><button class="q" data-q="Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat">Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat</button><span class="h">opdrachtgever</span></div></li><li><span class="n">11</span><div><button class="q" data-q="Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december">Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december</button><span class="h">opvolging</span></div></li></ol></div><div class="col"><div class="role"><svg viewBox="0 0 40 40"><path d="M7 32h26"/><rect x="10" y="20" width="5" height="12"/><rect x="18" y="14" width="5" height="18"/><rect x="26" y="9" width="5" height="23" class="f"/></svg><span>Management</span></div><ol><li><span class="n">12</span><div><button class="q" data-q="Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?">Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?</button><span class="h">voortgang</span></div></li><li><span class="n">13</span><div><button class="q" data-q="Wat kunnen we deze maand factureren?">Wat kunnen we deze maand factureren?</button><span class="h">facturatie</span></div></li><li><span class="n">14</span><div><button class="q" data-q="Doe de interne audit van deze maand">Doe de interne audit van deze maand</button><span class="h">steekproef</span></div></li></ol></div></div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><h2>Emma leest mee</h2><span class="mono">nagebootst voor de demo</span></div>
-    <div class="hubwrap"><svg viewBox="0 0 620 300" class="hub"><line x1="310" y1="150" x2="310" y2="32" class="hl"/><line x1="310" y1="150" x2="499" y2="91" class="hl"/><line x1="310" y1="150" x2="499" y2="209" class="hl"/><line x1="310" y1="150" x2="310" y2="268" class="hl"/><line x1="310" y1="150" x2="121" y2="209" class="hl"/><line x1="310" y1="150" x2="121" y2="91" class="hl"/><circle cx="310" cy="150" r="56" class="hc"/><clipPath id="cc"><circle cx="310" cy="150" r="52"/></clipPath><image href="nora.png" x="270" y="104" width="80" height="146" clip-path="url(#cc)" preserveAspectRatio="xMidYMin slice"/><rect x="263" y="15" width="95" height="34" rx="17" class="hn"/><circle cx="280" cy="32" r="4" class="hd"/><text x="291" y="37" class="ht">T-schijf</text><rect x="463" y="74" width="72" height="34" rx="17" class="hn"/><circle cx="480" cy="91" r="4" class="hd"/><text x="491" y="96" class="ht">Bessy</text><rect x="448" y="192" width="102" height="34" rx="17" class="hn"/><circle cx="465" cy="209" r="4" class="hd"/><text x="476" y="214" class="ht">Projecten</text><rect x="266" y="251" width="87" height="34" rx="17" class="hn"/><circle cx="283" cy="268" r="4" class="hd"/><text x="294" y="273" class="ht">Mailbox</text><rect x="47" y="192" width="148" height="34" rx="17" class="hn"/><circle cx="64" cy="209" r="4" class="hd"/><text x="75" y="214" class="ht">Opnameformulier</text><rect x="43" y="74" width="156" height="34" rx="17" class="hn"/><circle cx="60" cy="91" r="4" class="hd"/><text x="71" y="96" class="ht">Checklist 2026.1</text></svg>
-      <div class="side"><p>Emma werkt in jullie eigen systemen en volgens jullie eigen checklist. Ze zet alles klaar, een collega beslist.</p><span class="mono">Chat · video · Teams</span></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>Volgende stap</h2></div>
-    <div class="next">
-      <div><span>01</span>Foto's automatisch in de juiste map</div>
-      <div><span>02</span>Invoer in Vabi via een robot</div>
-      <div><span>03</span>Live voortgang voor opdrachtgevers</div>
-      <div><span>04</span>Capaciteitsplanning met VPlan</div>
-      <div><span>05</span>Kwaliteitsverklaringen opzoeken</div>
-      <div><span>06</span>T-schijf doorzoekbaar maken</div>
-    </div>
-  </section>
-
   <footer class="mono">INNAX Woningen × Neople · demo · alle adressen en namen zijn verzonnen</footer>
 </div>
+<aside id="side"><div class="sh"><img src="nora.png" alt=""><div><b>Emma</b><div class="mono">zijbalk in de werkplek</div></div></div></aside>
+<div id="teams">
+  <div class="t-rail">
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg>Activiteit</a>
+    <a href="#" class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"/></svg>Teams</a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+    <a href="#"><img src="nora.png" alt="">Emma</a>
+  </div>
+  <div class="t-list">
+    <h5>Chat</h5>
+    <small>Vastgezet</small>
+    <div class="t-item on"><div class="av"><img src="nora.png" alt=""></div><div><b>Emma<span class="app">App</span></b><span>Digitale collega · team Woningen</span></div></div>
+    <small>Recent</small>
+    <div class="t-item"><div class="av" style="background:#c4314b">MW</div><div><b>Marloes de Wit</b><span>Rijnvallei heeft gereageerd</span></div></div>
+    <div class="t-item"><div class="av" style="background:#0f6cbd">RV</div><div><b>Ruud Verhoef</b><span>Ik ga vrijdag langs de Rijnstraat</span></div></div>
+    <div class="t-item"><div class="av" style="background:#107c41">TW</div><div><b>Team Woningen › Projecten</b><span>Emma: 40 woningen nog niet geregistreerd</span></div></div>
+  </div>
+  <div class="t-main">
+    <div class="t-head"><img src="nora.png" alt=""><b>Emma</b><div class="t-tabs"><span class="on">Chat</span><span>Dossiers</span><span>Planning</span></div><span class="sp" style="flex:1"></span><button class="btn light" data-talk style="padding:7px 14px"><span class="live"></span>Bellen</button></div>
+    <div class="t-body" id="teamsbody"></div>
+  </div>
+  <div class="t-side"><h6>Probeer in Teams</h6><p class="mono" style="margin:0 0 6px">klik = vraag sturen</p><div id="tq"></div><p class="mono" style="margin-top:14px">Voorbeeldweergave · in het echt een app in jullie Teams</p></div>
+</div>
+<div class="callov" id="callov"><button class="btn" id="callx">Sluiten</button></div>
 <div class="toast" id="toast"></div>
 <script>
-  window.NeopleChat = window.NeopleChat || { q: [] };
-  ['open','close','toggle','talk','setContext','on'].forEach(function (m) {
-    if (!window.NeopleChat[m]) window.NeopleChat[m] = function () { window.NeopleChat.q.push([m].concat([].slice.call(arguments))); };
-  });
-  var toast = document.getElementById('toast'), tmr;
-  function show(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(tmr); tmr = setTimeout(function(){ toast.classList.remove('show'); }, 2600); }
-  document.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { window.NeopleChat.open(); }; });
-  document.querySelectorAll('[data-talk]').forEach(function (b) { b.onclick = function () { window.NeopleChat.talk(); }; });
-  document.querySelectorAll('.q').forEach(function (b) {
-    b.onclick = function () {
-      var q = b.getAttribute('data-q');
-      var ok = function(){ show('Gekopieerd · plak met ⌘V'); window.NeopleChat.open(); };
-      var no = function(){ show('Typ in de chat: ' + q); window.NeopleChat.open(); };
-      try { navigator.clipboard.writeText(q).then(ok, no); } catch (e) { no(); }
-    };
-  });
+  var KEY='wk_BPBxM10rp67gHPrjUC5feM', O='https://chat.endpoints.neople-chat.cloud.goog';
+  var view=(new URLSearchParams(location.search).get('view'))||'web';
+  if(['web','side','teams'].indexOf(view)<0) view='web';
+  document.body.setAttribute('data-view',view);
+  document.querySelectorAll('.views a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-v')===view); });
+  var toast=document.getElementById('toast'), tmr, frame=null;
+  function show(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(tmr); tmr=setTimeout(function(){ toast.classList.remove('show'); },2600); }
+  function mount(where){
+    frame=document.createElement('iframe');
+    frame.src=O+'/w/'+KEY+'?lang=nl&finish=prism'; frame.allow='microphone; autoplay'; frame.title='Emma';
+    where.appendChild(frame);
+    window.addEventListener('message',function(e){ if(e.origin!==O||e.source!==frame.contentWindow) return;
+      if(e.data&&e.data.type==='nc:ready'){ frame.contentWindow.postMessage({type:'nc:page',url:location.href,title:document.title},O); frame.contentWindow.postMessage({type:'nc:open'},O); } });
+  }
+  if(view==='web'){
+    window.NeopleChat=window.NeopleChat||{q:[]};
+    ['open','close','toggle','talk','setContext','on'].forEach(function(m){ if(!window.NeopleChat[m]) window.NeopleChat[m]=function(){ window.NeopleChat.q.push([m].concat([].slice.call(arguments))); }; });
+    var sc=document.createElement('script'); sc.src=O+'/v1/widget.js'; sc.async=true; sc.setAttribute('data-widget',KEY); sc.setAttribute('data-language','nl'); document.body.appendChild(sc);
+  } else if(view==='side'){ mount(document.getElementById('side')); }
+  else { teams(); }
+
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function md(s){ var out=[], list=null; esc(s).split(/\n/).forEach(function(l){ l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+      if(/^\s*[-•]\s+/.test(l)){ if(!list){list=[];} list.push('<li>'+l.replace(/^\s*[-•]\s+/,'')+'</li>'); return; }
+      if(list){ out.push('<ul>'+list.join('')+'</ul>'); list=null; }
+      if(l.trim()) out.push('<p>'+l+'</p>'); });
+    if(list) out.push('<ul>'+list.join('')+'</ul>'); return out.join(''); }
+  var conv=null, tok=null, seen={}, waiting=false, poller=null;
+  function api(m,p,b){ return fetch(O+p,{method:m,headers:Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function hhmm(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function addMsg(me,text){ var log=document.getElementById('tclog'); var r=document.createElement('div'); r.className='tc-row'+(me?' me':'');
+    r.innerHTML=(me?'':'<img src="nora.png" alt="">')+'<div><div class="tc-meta">'+(me?'':'<b>Emma</b>')+hhmm()+'</div><div class="tc-b">'+md(text)+'</div></div>'; log.appendChild(r); log.scrollTop=log.scrollHeight; }
+  function typing(on){ document.getElementById('tctyp').innerHTML=on?'<i></i><i></i><i></i> Emma is aan het typen…':''; }
+  function poll(){ api('GET','/v1/conversations/'+conv).then(function(d){ d.messages.forEach(function(m){ if(seen[m.id]) return; seen[m.id]=1;
+      if(m.sender_type==='customer'||m.sender_type==='visitor') return; if(m.body&&m.body.trim()){ addMsg(false,m.body); waiting=false; typing(false);} }); }).catch(function(){}); }
+  function send(q){ if(!q||!conv) return; addMsg(true,q); waiting=true; typing(true);
+    api('POST','/v1/conversations/'+conv+'/messages',{body:q}).then(function(m){ seen[m.id]=1; }).catch(function(){ typing(false); addMsg(false,'Er ging iets mis, probeer het nog eens.'); }); }
+  function teams(){
+    var body=document.getElementById('teamsbody');
+    body.innerHTML='<div class="tc"><div class="tc-log" id="tclog"></div><div class="tc-typing" id="tctyp"></div><form class="tc-in" id="tcf"><input id="tci" placeholder="Typ een bericht" autocomplete="off"><button>Verzenden</button></form></div>';
+    api('POST','/v1/widgets/'+KEY+'/conversations',{language:'nl',page_url:location.href}).then(function(d){ conv=d.conversation.id; tok=d.visitor_token;
+        d.messages.forEach(function(m){ seen[m.id]=1; if(m.body&&m.sender_type!=='customer') addMsg(false,m.body); });
+        poller=setInterval(poll,2500); })
+      .catch(function(){ body.innerHTML=''; mount(body); });
+    document.getElementById('tcf').onsubmit=function(ev){ ev.preventDefault(); var i=document.getElementById('tci'); send(i.value.trim()); i.value=''; };
+    var tq=document.getElementById('tq'); document.querySelectorAll('.cols .q:not(.f)').forEach(function(b){ var c=document.createElement('button'); c.className='tq'; c.textContent=b.getAttribute('data-q'); c.onclick=function(){ conv?send(c.textContent):show('Typ in de chat: '+c.textContent); }; tq.appendChild(c); });
+  }
+  function callOverlay(){ var ov=document.getElementById('callov'); ov.classList.add('on'); var f=ov.querySelector('iframe');
+    if(!f){ f=document.createElement('iframe'); f.allow='microphone; autoplay'; f.src=O+'/w/'+KEY+'?lang=nl&finish=prism'; ov.appendChild(f);
+      window.addEventListener('message',function(e){ if(e.source===f.contentWindow&&e.data&&e.data.type==='nc:ready'){ f.contentWindow.postMessage({type:'nc:open'},O); f.contentWindow.postMessage({type:'nc:talk'},O);} }); }
+    else f.contentWindow.postMessage({type:'nc:talk'},O); }
+  document.getElementById('callx').onclick=function(){ document.getElementById('callov').classList.remove('on'); };
+  function openChat(){ if(view==='web') window.NeopleChat.open(); }
+  function talk(){ if(view==='web') window.NeopleChat.talk(); else if(view==='side'&&frame) frame.contentWindow.postMessage({type:'nc:talk'},O); else callOverlay(); }
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ view==='web'?openChat():show('Emma staat al open'); }; });
+  document.querySelectorAll('[data-talk]').forEach(function(b){ b.onclick=talk; });
+  document.addEventListener('click',function(ev){ var b=ev.target.closest('.q'); if(!b) return;
+    var q=b.getAttribute('data-q');
+    var ok=function(){ show('Gekopieerd · plak met ⌘V'); openChat(); };
+    var no=function(){ show('Typ in de chat: '+q); openChat(); };
+    try{ navigator.clipboard.writeText(q).then(ok,no); }catch(e){ no(); } });
 </script>
-<script src="https://chat.endpoints.neople-chat.cloud.goog/v1/widget.js" data-widget="wk_BPBxM10rp67gHPrjUC5feM" data-language="nl" async></script>
 </body>
 </html>
