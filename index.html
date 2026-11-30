@@ -252,7 +252,7 @@ body[data-view=teams] #teams{display:grid;position:fixed;inset:72px 0 0 0;z-inde
     window.NeopleChat=window.NeopleChat||{q:[]};
     ['open','close','toggle','talk','setContext','on'].forEach(function(m){ if(!window.NeopleChat[m]) window.NeopleChat[m]=function(){ window.NeopleChat.q.push([m].concat([].slice.call(arguments))); }; });
     var sc=document.createElement('script'); sc.src=O+'/v1/widget.js'; sc.async=true; sc.setAttribute('data-widget',KEY); sc.setAttribute('data-language','nl'); document.body.appendChild(sc);
-  } else if(view==='side'){ mount(document.getElementById('side')); }
+  } else if(view==='side'){ nativeChat(document.getElementById('sidebody'),'Vraag het Emma'); }
   else { teams(); }
 
   function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
