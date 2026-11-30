@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>INNAX Woningen · werkplek (demo)</title>
+<style>
+:root{--blue:#099DDD;--navy:#0b2a4a;--ink:#1d2733;--mut:#6b7785;--line:#e3e8ee;--bg:#f4f7fa;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Ubuntu,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 28px}
+header img{height:44px}
+header .app{font-weight:700;color:var(--navy);font-size:18px}
+header .app span{color:var(--mut);font-weight:400}
+header .demo{margin-left:auto;font-size:12px;color:var(--mut);background:#eef6fb;border:1px solid #cfe7f5;padding:5px 10px;border-radius:20px}
+.hero{padding:22px 28px 6px;display:flex;align-items:flex-end;gap:20px}
+.hero h1{margin:0;font-size:24px;color:var(--navy)}
+.hero p{margin:4px 0 0;color:var(--mut)}
+.hero button{margin-left:auto}
+button.emma{background:var(--blue);color:#fff;border:0;border-radius:22px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.emma.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);padding:6px 14px;font-size:13px}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:16px 28px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{margin:0 0 2px;font-size:16px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h2 .tag{font-size:11px;font-weight:500;color:var(--blue);background:#eef6fb;padding:2px 8px;border-radius:10px}
+.card .sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.card .foot{display:flex;justify-content:flex-end;margin-top:10px}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:8px;color:#334}
+ul{list-style:none;margin:0;padding:0}
+.tree li.main{border-top:1px solid #f0f2f5}
+.tree summary{cursor:pointer;padding:6px 2px;font-weight:600}
+.tree li.sub{padding:3px 0 3px 22px;display:grid;grid-template-columns:1fr auto;font-size:14px}
+.tree li.sub ul{grid-column:1/3;padding-left:26px;display:none}
+.tree li.sub:hover ul{display:block}
+.tree li.sub.empty .fold{color:#9aa5b1}
+.tree .cnt{color:var(--mut);font-size:12px;font-weight:400;margin-left:6px}
+.tree .file{font-size:12px;color:#556;padding:1px 0}
+.tree .file.more{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:6px 6px}
+td{border-bottom:1px solid #f0f2f5;padding:6px 6px;vertical-align:top}
+td small{color:var(--mut)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.mail{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.mail .from{font-weight:600}
+.mail .meta{color:var(--mut);font-size:12px}
+.mail p{margin:8px 0 6px}
+.att{display:inline-flex;align-items:center;gap:6px;font-size:12px;background:#f1f8f1;border:1px solid #d6ead6;border-radius:6px;padding:4px 8px}
+.xls{overflow:auto;border:1px solid var(--line);border-radius:6px}
+.xls table{font-size:12px}
+.xls th{background:#f6f8fa}
+.right{display:flex;flex-direction:column;gap:18px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 28px;font-size:12px;color:var(--mut)}
+@media (max-width:900px){main{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.hero button{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <img src="innax-logo.png" alt="INNAX">
+  <div class="app">Woningen <span>· werkplek</span></div>
+  <div class="demo">Demo-omgeving · nagebootste projecten en dossiers</div>
+</header>
+<section class="hero">
+  <div>
+    <h1>Goedemorgen, team Woningen</h1>
+    <p>Emma kijkt mee in de T-schijf, de projectadministratie en de mailbox. Vraag het haar in de chat rechtsonder.</p>
+  </div>
+  <button class="emma" data-chat>Vraag het Emma</button>
+</section>
+<main>
+  <section class="card">
+    <h2>T-schijf <span class="tag">complexdossier</span></h2>
+    <p class="sub">C-2417 Rivierenbuurt, Rijnstraat 2-48 Ede · Woonstichting Rijnvallei · 24 woningen, opgenomen 14 en 15 oktober</p>
+    <div class="path">T:\Woningen\Projecten\2026\Rijnvallei\C-2417 Rijnstraat Ede</div>
+    <ul class="tree"><li class="main"><details><summary>📁 1) Projectdossier <span class="cnt">4</span></summary><ul><li class="sub "><span class="fold">📁 Projectdossier</span><span class="cnt">1</span><ul><li class="file">Projectdossier C-2417.xlsx</li></ul></li><li class="sub "><span class="fold">📁 Algemeen toelichtingsbestand</span><span class="cnt">1</span><ul><li class="file">Toelichting C-2417.docx</li></ul></li><li class="sub "><span class="fold">📁 Referetiedossier</span><span class="cnt">2</span><ul><li class="file">Referentiedossier Type A.pdf</li><li class="file">Referentiedossier Type B.pdf</li></ul></li></ul></details></li><li class="main"><details><summary>📁 2) Aangeleverde info <span class="cnt">0</span></summary><ul><li class="sub empty"><span class="fold">📁 Bijlage 4</span><span class="cnt">0</span><ul></ul></li></ul></details></li><li class="main"><details><summary>📁 3) Tekeningen <span class="cnt">3</span></summary><ul><li class="sub "><span class="fold">📁 Tekeningen</span><span class="cnt">3</span><ul><li class="file">Plattegrond Type A.pdf</li><li class="file">Plattegrond Type B.pdf</li><li class="file">Doorsnede A-A.pdf</li></ul></li></ul></details></li><li class="main"><details><summary>📁 4) Inspectie <span class="cnt">28</span></summary><ul><li class="sub "><span class="fold">📁 Berging</span><span class="cnt">2</span><ul><li class="file">Berging_01.jpg</li><li class="file">Berging_02.jpg</li></ul></li><li class="sub "><span class="fold">📁 Binnen</span><span class="cnt">14</span><ul><li class="file">Binnen_01.jpg</li><li class="file">Binnen_02.jpg</li><li class="file">Binnen_03.jpg</li><li class="file">Binnen_04.jpg</li><li class="file">Binnen_05.jpg</li><li class="file">Binnen_06.jpg</li><li class="file more">+ 8 bestanden</li></ul></li><li class="sub "><span class="fold">📁 Buiten</span><span class="cnt">8</span><ul><li class="file">Buiten_01.jpg</li><li class="file">Buiten_02.jpg</li><li class="file">Buiten_03.jpg</li><li class="file">Buiten_04.jpg</li><li class="file">Buiten_05.jpg</li><li class="file">Buiten_06.jpg</li><li class="file more">+ 2 bestanden</li></ul></li><li class="sub empty"><span class="fold">📁 Garage</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Opnameformulier (Type)</span><span class="cnt">2</span><ul><li class="file">Opnameformulier Type A.pdf</li><li class="file">Opnameformulier Type B.pdf</li></ul></li><li class="sub "><span class="fold">📁 Portiek</span><span class="cnt">2</span><ul><li class="file">Portiek_01.jpg</li><li class="file">Portiek_02.jpg</li></ul></li></ul></details></li><li class="main"><details><summary>📁 5) Algemeen <span class="cnt">10</span></summary><ul><li class="sub "><span class="fold">📁 Belemmeringen</span><span class="cnt">2</span><ul><li class="file">Overzicht omgeving noord.jpg</li><li class="file">Overzicht omgeving zuid.jpg</li></ul></li><li class="sub "><span class="fold">📁 Bouwjaar</span><span class="cnt">1</span><ul><li class="file">BAG-uittreksel Rijnstraat 2-48.pdf</li></ul></li><li class="sub "><span class="fold">📁 GBO</span><span class="cnt">1</span><ul><li class="file">GO-berekening Type A.xlsx</li></ul></li><li class="sub "><span class="fold">📁 Gebouwhoogte</span><span class="cnt">1</span><ul><li class="file">Doorsnede met hoogtematen.pdf</li></ul></li><li class="sub "><span class="fold">📁 Gebouwmassa</span><span class="cnt">1</span><ul><li class="file">Toelichting gebouwmassa.txt</li></ul></li><li class="sub empty"><span class="fold">📁 HWA - VWA</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Orientatie</span><span class="cnt">1</span><ul><li class="file">StreetSmart situatie.png</li></ul></li><li class="sub "><span class="fold">📁 qv10</span><span class="cnt">1</span><ul><li class="file">Toelichting qv10.txt</li></ul></li><li class="sub empty"><span class="fold">📁 Renovatiejaar</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Schematisering</span><span class="cnt">1</span><ul><li class="file">Schematisering zones Type A en B.pdf</li></ul></li><li class="sub "><span class="fold">📁 Thermische bruggen</span><span class="cnt">1</span><ul><li class="file">Thermische bruggen forfaitair.txt</li></ul></li></ul></details></li><li class="main"><details><summary>📁 6) Bouwkundig <span class="cnt">7</span></summary><ul><li class="sub "><span class="fold">📁 Beglazing</span><span class="cnt">1</span><ul><li class="file">IMG_2291.jpg</li></ul></li><li class="sub "><span class="fold">📁 Dak</span><span class="cnt">1</span><ul><li class="file">Dak_isolatie_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Deur</span><span class="cnt">1</span><ul><li class="file">Voordeur_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Gevel</span><span class="cnt">2</span><ul><li class="file">Spouwisolatie kwaliteitsverklaring.pdf</li><li class="file">Gevel_boorgat_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Paneel</span><span class="cnt">1</span><ul><li class="file">Borstwering_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Vloer</span><span class="cnt">1</span><ul><li class="file">Kruipruimte_01.jpg</li></ul></li></ul></details></li><li class="main"><details><summary>📁 7) Installaties <span class="cnt">5</span></summary><ul><li class="sub empty"><span class="fold">📁 Koeling</span><span class="cnt">0</span><ul></ul></li><li class="sub "><span class="fold">📁 Tapwater</span><span class="cnt">2</span><ul><li class="file">Combiketel tapwater Type A.jpg</li><li class="file">Combiketel tapwater Type B.jpg</li></ul></li><li class="sub "><span class="fold">📁 Ventilatie</span><span class="cnt">1</span><ul><li class="file">MV-box_01.jpg</li></ul></li><li class="sub "><span class="fold">📁 Verwarming</span><span class="cnt">2</span><ul><li class="file">Ketel Type A typeplaatje.jpg</li><li class="file">Ketel Type B typeplaatje.jpg</li></ul></li><li class="sub empty"><span class="fold">📁 Zonne energie</span><span class="cnt">0</span><ul></ul></li></ul></details></li><li class="main"><details><summary>📁 8) EPA &amp; RVO <span class="cnt">4</span></summary><ul><li class="sub "><span class="fold">📁 Epa bestand</span><span class="cnt">1</span><ul><li class="file">EPA-bestanden</li></ul></li><li class="sub "><span class="fold">📁 Excel rapportage</span><span class="cnt">1</span><ul><li class="file">Rapportage C-2417 concept.xlsx</li></ul></li><li class="sub "><span class="fold">📁 Labels en Mails</span><span class="cnt">1</span><ul><li class="file">Labels</li></ul></li><li class="sub "><span class="fold">📁 Monitoringsbestand</span><span class="cnt">1</span><ul><li class="file">Monitoring XML</li></ul></li></ul></details></li><li class="main"><details><summary>📁 9) Advieswerk <span class="cnt">0</span></summary><ul><li class="sub empty"><span class="fold">📁 Advieswerk</span><span class="cnt">0</span><ul></ul></li></ul></details></li></ul>
+    <div class="foot"><button class="emma ghost" data-chat>Emma, check dit dossier</button></div>
+  </section>
+  <div class="right">
+    <section class="card">
+      <h2>Projecten <span class="tag">voortgang</span></h2>
+      <p class="sub">Per project: adressen, opgenomen, ingevoerd in Vabi, geregistreerd bij RVO</p>
+      <table>
+        <thead><tr><th>Project</th><th>Adressen</th><th>Opgenomen</th><th>Vabi</th><th>RVO</th><th>Projectleider</th></tr></thead>
+        <tbody><tr><td><b>P-2408</b><br><small>Woonstichting Heuvelrug, Rhenen</small></td><td>120</td><td>74</td><td>61</td><td>40</td><td><small>Jeroen Bakker</small></td></tr><tr><td><b>P-2417</b><br><small>Woonstichting Rijnvallei, Ede</small></td><td>24</td><td>24</td><td>18</td><td>18</td><td><small>Marloes de Wit</small></td></tr><tr><td><b>P-2431</b><br><small>Stichting Veense Woningen, Veenendaal</small></td><td>16</td><td>16</td><td>16</td><td>16</td><td><small>Marloes de Wit</small></td></tr><tr><td><b>P-2422</b><br><small>Wooncorporatie Gelderse Vallei, Wageningen</small></td><td>30</td><td>0</td><td>0</td><td>0</td><td><small>Marloes de Wit</small></td></tr><tr><td><b>P-2399</b><br><small>Woonstichting De Vallei, Barneveld</small></td><td>40</td><td>40</td><td>40</td><td>40</td><td><small>Jeroen Bakker</small></td></tr></tbody>
+      </table>
+      <div class="foot"><button class="emma ghost" data-chat>Emma, hoe staan we ervoor?</button></div>
+    </section>
+    <section class="card">
+      <h2>Mailbox projectbureau <span class="tag">nieuw</span></h2>
+      <div class="mail">
+        <div class="from">Linda Hoekstra · Wooncorporatie Gelderse Vallei</div>
+        <div class="meta">vr 27 november 2026, 16:42 · Adreslijst opdracht P-2422 Wageningen</div>
+        <p>Hoi, hierbij de adreslijst voor de energielabels in Wageningen. Laat maar weten als jullie nog iets nodig hebben.</p>
+        <span class="att">📎 Adreslijst Gelderse Vallei 27-11-2026.xlsx · 31 regels</span>
+      </div>
+      <div class="xls">
+        <table>
+          <thead><tr><th>VHE</th><th>Adres</th><th>Postcode</th><th>BAG-id</th><th>Telefoon</th><th>E-mail</th></tr></thead>
+          <tbody><tr><td>VHE-40211</td><td>Churchillweg 2</td><td>6706 AB</td><td class="mono">289010000702107</td><td>0662992312</td><td>els.vandijk@voorbeeldmail.nl</td></tr><tr><td>VHE-40212</td><td>Churchillweg 4</td><td>6706 AB</td><td class="mono">289010000702114</td><td>0619722233</td><td>tim.de.boer@voorbeeldmail.nl</td></tr><tr><td>VHE-40213</td><td>Churchillweg 6</td><td>6706 AB</td><td class="mono">289010000702121</td><td></td><td>nadia.smit@voorbeeldmail.nl</td></tr><tr><td>VHE-40214</td><td>Churchillweg 8</td><td>6706 AB</td><td class="mono">289010000702128</td><td>0617784483</td><td>els.kramer@voorbeeldmail.nl</td></tr><tr><td>VHE-40215</td><td>Churchillweg 10</td><td>6706 AB</td><td class="mono">289010000702135</td><td>0638816302</td><td>henk.smit@voorbeeldmail.nl</td></tr><tr><td>VHE-40216</td><td>Churchillweg 12</td><td>6706 AB</td><td class="mono">289010000702142</td><td></td><td></td></tr><tr><td>VHE-40217</td><td>Churchillweg 14</td><td>6706 AB</td><td class="mono">289010000702149</td><td>0642301241</td><td>pieter.yilmaz@voorbeeldmail.nl</td></tr><tr><td>VHE-40218</td><td>Churchillweg 16</td><td>6706 AB</td><td class="mono">289010000702156</td><td>0666978001</td><td>fatma.smit@voorbeeldmail.nl</td></tr><tr><td>VHE-40219</td><td>Churchillweg 18</td><td>6706 AB</td><td class="mono">289010000702163</td><td>0685893910</td><td></td></tr></tbody>
+        </table>
+      </div>
+      <div class="foot"><button class="emma ghost" data-chat>Emma, check deze lijst voor Bessy</button></div>
+    </section>
+  </div>
+</main>
+<footer>Demo voor INNAX Woningen · gebouwd op de checklist mappenstructuur EPA-W 2026.1, de handleiding en het opnameformulier van INNAX · alle adressen, namen en projecten zijn verzonnen</footer>
+<script>
+  window.NeopleChat = window.NeopleChat || { q: [] };
+  ['open','close','toggle','setContext','on'].forEach(function (m) {
+    if (!window.NeopleChat[m]) window.NeopleChat[m] = function () { window.NeopleChat.q.push([m].concat([].slice.call(arguments))); };
+  });
+  document.querySelectorAll('[data-chat]').forEach(function (b) { b.onclick = function () { window.NeopleChat.open(); }; });
+</script>
+<script src="https://chat.endpoints.neople-chat.cloud.goog/v1/widget.js" data-widget="wk_BPBxM10rp67gHPrjUC5feM" data-language="nl" async></script>
+</body>
+</html>
