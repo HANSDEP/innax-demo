@@ -99,12 +99,14 @@ footer{padding:22px 0 90px}
 .legend span{display:flex;align-items:center;gap:7px}
 /* sidebar view */
 #side{display:none}
-body[data-view=side] .wrap{margin-right:440px;margin-left:auto}
-body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid #e0e0e0;background:#f5f5f5;font-family:"Segoe UI",Inter,system-ui,sans-serif;box-shadow:-8px 0 30px -20px rgba(0,0,0,.25)}
+body.teams .wrap{margin-right:440px;margin-left:auto}
+body.teams #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid #e0e0e0;background:#f5f5f5;font-family:"Segoe UI",Inter,system-ui,sans-serif;box-shadow:-8px 0 30px -20px rgba(0,0,0,.25)}
 #side .tbar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:#ebebeb;border-bottom:1px solid #e0e0e0;font-size:12px;color:#424242}
 #side .tbar .ic{width:20px;height:20px;border-radius:5px;background:#5b5fc7;display:grid;place-items:center}
 #side .tbar .ic svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2}
-#side .tbar .sp{flex:1}#side .tbar .x{color:#616161;font-size:16px;line-height:1}
+#side .tbar .sp{flex:1}#side .tbar .x{color:#616161;font-size:20px;line-height:1;border:0;background:none;cursor:pointer;padding:4px 6px;border-radius:4px}#side .tbar .x:hover{background:#dcdcdc}
+.btn.tm{background:#5b5fc7;color:#fff;border-color:#5b5fc7}.btn.tm:hover{background:#4f52b2}.btn.tm svg{stroke:#fff}
+body.teams .btn.tm{background:#fff;color:#5b5fc7}body.teams .btn.tm svg{stroke:#5b5fc7}
 #side .sh{display:flex;align-items:center;gap:10px;padding:12px 14px 0;background:#fff}
 #side .av{position:relative;width:34px;height:34px;flex:none}
 #side .av img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#e8f5fb}
@@ -136,11 +138,8 @@ body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top
 .tc-in{display:flex;gap:8px;margin:0 40px 18px;border:1px solid #d1d1d1;border-bottom:2px solid #5b5fc7;border-radius:6px;background:#fff;padding:6px 6px 6px 12px}
 .tc-in input{flex:1;border:0;outline:0;font:inherit;font-size:14px}
 .tc-in button{border:0;background:#5b5fc7;color:#fff;border-radius:4px;padding:6px 12px;font:inherit;cursor:pointer}
-.callov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;align-items:center;justify-content:center}
-.callov.on{display:flex}.callov iframe{width:460px;height:720px;border:0;border-radius:18px;background:transparent}
-.callov button{position:absolute;top:18px;right:22px}
 .t-body{flex-direction:column}
-@media (max-width:900px){body[data-view=side] .wrap{margin-right:auto}body[data-view=side] #side{display:none}}
+@media (max-width:900px){body.teams .wrap{margin-right:auto}body.teams #side{width:100%}}
 
 @media (max-width:1080px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.hubwrap{grid-template-columns:1fr}}
 @media (max-width:640px){.wrap{padding:0 16px}.cols,.next{grid-template-columns:1fr}h1{font-size:50px}header .mono{display:none}body:before{display:none}.who{grid-template-columns:150px 1fr}.nora{height:280px}.nora img{height:270px}.stage{grid-template-columns:1fr}.label{width:200px}}
@@ -152,8 +151,7 @@ body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top
     <img src="innax-logo.png" alt="INNAX">
     <span class="mono"><b>Woningen</b> / Emma</span>
     <span class="sp"></span>
-    <a class="views" href="?view=teams" role="switch" aria-checked="false">Teams<span class="sw"></span></a>
-    <button class="btn" data-open>Vraag het Emma</button>
+    <button class="btn tm" data-teams><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Open Emma in Teams</span></button>
   </header>
 
   <section class="hero">
@@ -163,8 +161,7 @@ body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top
         <h1>Emma</h1>
         <p class="lead">De digitale collega van team Woningen.</p>
         <div class="acts">
-          <button class="btn" data-open><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button>
-          <button class="btn light" data-talk><span class="live"></span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Videobellen</button>
+          <button class="btn tm" data-teams><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Open Emma in Teams</span></button>
         </div>
       </div>
     </div>
@@ -178,42 +175,31 @@ body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top
   </section>
 
   <section class="sec">
-    <div class="sec-h"><h2>Probeer</h2><span class="mono" id="qhint">14 vragen · klik = kopiëren + chat open</span></div>
+    <div class="sec-h"><h2>Probeer</h2><span class="mono" id="qhint">14 vragen · klik = vraag stellen in Teams</span></div>
     <div class="cols"><div class="col"><div class="role"><svg viewBox="0 0 40 40"><rect x="7" y="13" width="26" height="18" rx="3"/><circle cx="20" cy="22" r="5.5"/><path d="M14 13l2.5-4h7l2.5 4"/><circle cx="29" cy="17" r="1" class="f"/></svg><span>Inspecteur</span></div><ol><li><span class="n">01</span><div><button class="q" data-q="Kun je het dossier van C-2417 checken?">Kun je het dossier van C-2417 checken?</button><button class="q f" data-q="Ja, zet die mail aan Ilse maar klaar">↳ Ja, zet die mail aan Ilse maar klaar</button><span class="h">38 checkpunten</span></div></li><li><span class="n">02</span><div><button class="q" data-q="Zet het opnameformulier van Type B om naar Vabi-invoer">Zet het opnameformulier van Type B om naar Vabi-invoer</button><span class="h">formulier → Vabi</span></div></li><li><span class="n">03</span><div><button class="q" data-q="Wat staat er vrijdag voor Ruud?">Wat staat er vrijdag voor Ruud?</button><span class="h">dagstart</span></div></li><li><span class="n">04</span><div><button class="q" data-q="Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?">Wat zagen we de vorige keer bij Rijnstraat 12 in Ede?</button><span class="h">historie 2021</span></div></li></ol></div><div class="col"><div class="role"><svg viewBox="0 0 40 40"><rect x="7" y="10" width="26" height="23" rx="3"/><path d="M7 17h26M14 7v6M26 7v6"/><rect x="12" y="21" width="5" height="4" class="f"/><path d="M21 23h7M12 29h16"/></svg><span>Planning</span></div><ol><li><span class="n">05</span><div><button class="q" data-q="Wat staat er in de mailbox?">Wat staat er in de mailbox?</button><span class="h">5 berichten</span></div></li><li><span class="n">06</span><div><button class="q" data-q="Pak de mail van Anouk de Groot op">Pak de mail van Anouk de Groot op</button><button class="q f" data-q="Ja, verzet hem maar naar vrijdag 16:00">↳ Ja, verzet hem maar naar vrijdag 16:00</button><span class="h">verzetten in Bessy</span></div></li><li><span class="n">07</span><div><button class="q" data-q="Bram Visser zegt af voor vrijdag, kun je dat regelen?">Bram Visser zegt af voor vrijdag, kun je dat regelen?</button><span class="h">gat vullen</span></div></li><li><span class="n">08</span><div><button class="q" data-q="Samira El Amrani vraagt wat ze moet voorbereiden">Samira El Amrani vraagt wat ze moet voorbereiden</button><span class="h">vraag bewoner</span></div></li></ol></div><div class="col"><div class="role"><svg viewBox="0 0 40 40"><path d="M6 12h10l3 3h15v16H6z"/><path d="M6 19h28"/><circle cx="27" cy="25" r="2" class="f"/></svg><span>Projectleider</span></div><ol><li><span class="n">09</span><div><button class="q" data-q="Check de adreslijst van Gelderse Vallei">Check de adreslijst van Gelderse Vallei</button><button class="q f" data-q="Zet de mail aan Linda maar klaar">↳ Zet de mail aan Linda maar klaar</button><span class="h">BAG + Bessy</span></div></li><li><span class="n">10</span><div><button class="q" data-q="Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat">Ilse van Rijnvallei vraagt hoe ver we zijn met de Rijnstraat</button><span class="h">opdrachtgever</span></div></li><li><span class="n">11</span><div><button class="q" data-q="Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december">Vraag Heuvelrug om de PV-gegevens en herinner me vrijdag 4 december</button><span class="h">opvolging</span></div></li></ol></div><div class="col"><div class="role"><svg viewBox="0 0 40 40"><path d="M7 32h26"/><rect x="10" y="20" width="5" height="12"/><rect x="18" y="14" width="5" height="18"/><rect x="26" y="9" width="5" height="23" class="f"/></svg><span>Management</span></div><ol><li><span class="n">12</span><div><button class="q" data-q="Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?">Hoeveel woningen zijn opgenomen maar nog niet geregistreerd, en waarom?</button><span class="h">voortgang</span></div></li><li><span class="n">13</span><div><button class="q" data-q="Wat kunnen we deze maand factureren?">Wat kunnen we deze maand factureren?</button><span class="h">facturatie</span></div></li><li><span class="n">14</span><div><button class="q" data-q="Doe de interne audit van deze maand">Doe de interne audit van deze maand</button><span class="h">steekproef</span></div></li></ol></div></div>
   </section>
 
   <footer class="mono">INNAX Woningen × Neople · demo · alle adressen en namen zijn verzonnen</footer>
 </div>
 <aside id="side">
-  <div class="tbar"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Teams · app in de zijbalk<span class="sp"></span><span class="x">×</span></div>
-  <div class="sh"><span class="av"><img src="nora.png" alt=""></span><div style="flex:1"><b>Emma<span class="app">App</span></b><small>Digitale collega · team Woningen</small></div><button class="call" data-talk title="Videobellen"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Bellen</button></div>
+  <div class="tbar"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Teams · app in de zijbalk<span class="sp"></span><button class="x" id="sidex" title="Sluiten" aria-label="Teams sluiten">×</button></div>
+  <div class="sh"><span class="av"><img src="nora.png" alt=""></span><div style="flex:1"><b>Emma<span class="app">App</span></b><small>Digitale collega · team Woningen</small></div></div>
   <div class="stabs"><span class="on">Chat</span><span>Dossiers</span><span>Planning</span></div>
   <div id="sidebody" class="sb"></div>
 </aside>
-<div class="callov" id="callov"><button class="btn" id="callx">Sluiten</button></div>
 <div class="toast" id="toast"></div>
 <script>
   var KEY='wk_BPBxM10rp67gHPrjUC5feM', O='https://chat.endpoints.neople-chat.cloud.goog';
-  var view=(new URLSearchParams(location.search).get('view'))||'web';
-  if(view==='teams') view='side'; if(view!=='side') view='web';
-  document.body.setAttribute('data-view',view);
-  var vt=document.querySelector('.views'); if(vt){ var on=view==='side'; vt.classList.toggle('on',on); vt.setAttribute('aria-checked',on); vt.setAttribute('href', on?location.pathname:'?view=teams'); }
-  var toast=document.getElementById('toast'), tmr, frame=null;
+  var toast=document.getElementById('toast'), tmr;
   function show(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(tmr); tmr=setTimeout(function(){ toast.classList.remove('show'); },2600); }
-  function mount(where){
-    frame=document.createElement('iframe');
-    frame.src=O+'/w/'+KEY+'?lang=nl&finish=prism'; frame.allow='microphone; autoplay'; frame.title='Emma';
-    where.appendChild(frame);
-    window.addEventListener('message',function(e){ if(e.origin!==O||e.source!==frame.contentWindow) return;
-      if(e.data&&e.data.type==='nc:ready'){ frame.contentWindow.postMessage({type:'nc:page',url:location.href,title:document.title},O); frame.contentWindow.postMessage({type:'nc:open'},O); } });
-  }
-  if(view==='web'){
-    window.NeopleChat=window.NeopleChat||{q:[]};
-    ['open','close','toggle','talk','setContext','on'].forEach(function(m){ if(!window.NeopleChat[m]) window.NeopleChat[m]=function(){ window.NeopleChat.q.push([m].concat([].slice.call(arguments))); }; });
-    var sc=document.createElement('script'); sc.src=O+'/v1/widget.js'; sc.async=true; sc.setAttribute('data-widget',KEY); sc.setAttribute('data-language','nl'); document.body.appendChild(sc);
-  } else if(view==='side'){ nativeChat(document.getElementById('sidebody'),'Typ een bericht'); }
-
-  if(view!=='web'){ var qh=document.getElementById('qhint'); if(qh) qh.textContent=qh.textContent.replace('kopiëren + chat open','vraag stellen'); }
+  var started=false, pending=[];
+  function setTeams(on){ document.body.classList.toggle('teams',on);
+    document.querySelectorAll('[data-teams] span').forEach(function(x){ x.textContent=on?'Sluit Teams':'Open Emma in Teams'; });
+    if(on&&!started){ started=true; nativeChat(document.getElementById('sidebody'),'Typ een bericht'); }
+    if(on) setTimeout(function(){ var i=document.getElementById('tci'); if(i) i.focus(); },50); }
+  document.querySelectorAll('[data-teams]').forEach(function(b){ b.onclick=function(){ setTeams(!document.body.classList.contains('teams')); }; });
+  document.getElementById('sidex').onclick=function(){ setTeams(false); };
+  var qv=new URLSearchParams(location.search).get('view'); if(qv==='teams') setTeams(true);
   function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function md(s){ var out=[], list=null; esc(s).split(/\n/).forEach(function(l){ l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
       var m=l.match(/^\s*([-•*]|\d+[.)])\s+(.*)$/);
@@ -235,25 +221,13 @@ body[data-view=side] #side{display:flex;flex-direction:column;position:fixed;top
     body.innerHTML='<div class="tc"><div class="tc-log" id="tclog"></div><div class="tc-typing" id="tctyp"></div><form class="tc-in" id="tcf"><input id="tci" placeholder="'+ph+'" autocomplete="off"><button>Verzenden</button></form></div>';
     api('POST','/v1/widgets/'+KEY+'/conversations',{language:'nl',page_url:location.href}).then(function(d){ conv=d.conversation.id; tok=d.visitor_token;
         d.messages.forEach(function(m){ seen[m.id]=1; if(m.body&&m.sender_type!=='customer') addMsg(false,m.body); });
-        poller=setInterval(poll,2500); })
-      .catch(function(){ body.innerHTML=''; mount(body); });
+        poller=setInterval(poll,1500); pending.splice(0).forEach(send); })
+      .catch(function(){ addMsg(false,'Emma is nu niet bereikbaar. Ververs de pagina en probeer het opnieuw.'); });
     document.getElementById('tcf').onsubmit=function(ev){ ev.preventDefault(); var i=document.getElementById('tci'); send(i.value.trim()); i.value=''; };
   }
-  function callOverlay(){ var ov=document.getElementById('callov'); ov.classList.add('on'); var f=ov.querySelector('iframe');
-    if(!f){ f=document.createElement('iframe'); f.allow='microphone; autoplay'; f.src=O+'/w/'+KEY+'?lang=nl&finish=prism'; ov.appendChild(f);
-      window.addEventListener('message',function(e){ if(e.source===f.contentWindow&&e.data&&e.data.type==='nc:ready'){ f.contentWindow.postMessage({type:'nc:open'},O); f.contentWindow.postMessage({type:'nc:talk'},O);} }); }
-    else f.contentWindow.postMessage({type:'nc:talk'},O); }
-  document.getElementById('callx').onclick=function(){ document.getElementById('callov').classList.remove('on'); };
-  function openChat(){ if(view==='web') window.NeopleChat.open(); }
-  function talk(){ if(view==='web') window.NeopleChat.talk(); else callOverlay(); }
-  document.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ view==='web'?openChat():show('Emma staat al open'); }; });
-  document.querySelectorAll('[data-talk]').forEach(function(b){ b.onclick=talk; });
   document.addEventListener('click',function(ev){ var b=ev.target.closest('.q'); if(!b) return;
     var q=b.getAttribute('data-q');
-    if(view==='side'&&conv){ send(q); return; }
-    var ok=function(){ show('Gekopieerd · plak met ⌘V'); openChat(); };
-    var no=function(){ show('Typ in de chat: '+q); openChat(); };
-    try{ navigator.clipboard.writeText(q).then(ok,no); }catch(e){ no(); } });
+    setTeams(true); if(conv) send(q); else pending.push(q); });
 </script>
 </body>
 </html>
